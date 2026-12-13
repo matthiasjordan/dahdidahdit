@@ -19,8 +19,8 @@
 package com.paddlesandbugs.dahdidahdit.settings;
 
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.util.Log;
 
 import androidx.annotation.Keep;
 import androidx.annotation.NonNull;
@@ -32,6 +32,7 @@ import androidx.preference.SeekBarPreference;
 
 import com.paddlesandbugs.dahdidahdit.R;
 import com.paddlesandbugs.dahdidahdit.base.MainActivity;
+import com.paddlesandbugs.dahdidahdit.copytrainer.CopyTrainer;
 import com.paddlesandbugs.dahdidahdit.params.Field;
 
 @Keep
@@ -52,36 +53,36 @@ public abstract class AbstractCopyTrainerFadedFragment extends AbstractFadedFrag
             return;
         }
 
-        CharSequence[] charList = MainActivity.getCopyTrainer(context).getAllCharLabels();
-        CharSequence[] intList = getIntList(charList.length);
+        final CopyTrainer copyTrainer = MainActivity.getCopyTrainer(context);
+        CharSequence[] entries = copyTrainer.getAllCharLabels();
+        CharSequence[] entryValues = getIntList(entries.length);
 
-        String prefsKey = Field.KOCH_LEVEL.getPrefsKey(context, getPrefsKeyPrefix(), getInfix());
+        final String prefsKey = Field.KOCH_LEVEL.getPrefsKey(context, getPrefsKeyPrefix(), getInfix());
         final String listKeyKoch = "copytrainer_" + getInfix() + "_sequence_level";
 
-        Log.i(SettingsActivity.LOG_TAG, "LIST KEY IS NOW " + listKeyKoch);
-        Log.i(SettingsActivity.LOG_TAG, "PREFS KEY IS NOW " + prefsKey);
+        final SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+
+        final String value = prefs.getString(prefsKey, "0");
+        final String cappedValue = copyTrainer.getSequence().capPrefsValue(value);
+        if (!value.equals(cappedValue)) {
+            prefs.edit().putString(prefsKey, cappedValue).apply();
+        }
+
         ListPreference lp = findPreference(listKeyKoch);
         if (lp == null) {
             return;
         }
+
+        lp.setKey(prefsKey);
         lp.setTitle(R.string.koch_level);
         lp.setSingleLineTitle(true);
-        lp.setEntries(charList);
-        lp.setEntryValues(intList);
+        lp.setEntries(entries);
+        lp.setEntryValues(entryValues);
         lp.setSummaryProvider(ListPreference.SimpleSummaryProvider.getInstance());
         lp.setOrder(0);
-        lp.setOnPreferenceChangeListener(new Preference.OnPreferenceChangeListener() {
-            @Override
-            public boolean onPreferenceChange(@NonNull Preference preference, Object newValue) {
-                PreferenceManager.getDefaultSharedPreferences(context).edit().putString(prefsKey, (String) newValue).apply();
-                Log.i(SettingsActivity.LOG_TAG, "WOULD CHANGE PREF " + prefsKey + " to " + newValue);
-                lp.setValue((String) newValue);
-                return false;
-            }
-        });
+        lp.setValue(cappedValue);
 
         PreferenceScreen screen = getPreferenceScreen();
-        lp.setValue(PreferenceManager.getDefaultSharedPreferences(context).getString(prefsKey, "0"));
         screen.addPreference(lp);
         setPreferenceScreen(screen);
     }

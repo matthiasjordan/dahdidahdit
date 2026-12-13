@@ -30,7 +30,7 @@ public interface LearningSequence {
      * <p>
      * The returned list can be changed at will.
      *
-     * @param lvl the level
+     * @param lvl the level, starting at 0 for the lowest level
      *
      * @return the character list
      */
@@ -55,4 +55,24 @@ public interface LearningSequence {
      * @return the preferences key infix
      */
     String getPrefsKeyInfix();
+
+    /**
+     * Will return a String that can be used as a value for a list preferences containing the characters from this sequence.
+     * <p>
+     * This helps in situations when users added additional (custom) characters and later removed them,
+     * possibly invalidating the level stored in the preferences.
+     *
+     * @param value the level read straight outta preferences
+     * @return a level that is valid
+     */
+    default String capPrefsValue(String value) {
+        try {
+            final int intValue = Integer.parseInt(value);
+            final int cappedValue = Math.min(getMax(), intValue);
+            return Integer.toString(cappedValue);
+        }
+        catch (NumberFormatException e) {
+            return value;
+        }
+    }
 }

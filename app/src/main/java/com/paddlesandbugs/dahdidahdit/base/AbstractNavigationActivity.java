@@ -58,6 +58,7 @@ public abstract class AbstractNavigationActivity extends AppCompatActivity {
     protected abstract int getLayoutID();
 
 
+
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         new MenuInflater(this).inflate(getMenuID(), menu);
@@ -123,8 +124,6 @@ public abstract class AbstractNavigationActivity extends AppCompatActivity {
         setContentView(getLayoutID());
         initializeNavigationDrawer();
         initializeNavigateBack();
-
-        ReleaseNotes.showIf(this);
     }
 
 
@@ -198,6 +197,7 @@ public abstract class AbstractNavigationActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         getSupportActionBar().setTitle(createTitleID());
+        ReleaseNotes.showIf(this);
     }
 
 

@@ -1,20 +1,20 @@
 /****************************************************************************
-    Dahdidahdit - an Android Morse trainer
-    Copyright (C) 2021-2025 Matthias Jordan <matthias@paddlesandbugs.com>
+ Dahdidahdit - an Android Morse trainer
+ Copyright (C) 2021-2025 Matthias Jordan <matthias@paddlesandbugs.com>
 
-    This program is free software: you can redistribute it and/or modify
-    it under the terms of the GNU General Public License as published by
-    the Free Software Foundation, either version 3 of the License, or
-    (at your option) any later version.
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
 
-    This program is distributed in the hope that it will be useful,
-    but WITHOUT ANY WARRANTY; without even the implied warranty of
-    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-    GNU General Public License for more details.
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
 
-    You should have received a copy of the GNU General Public License
-    along with this program.  If not, see <https://www.gnu.org/licenses/>.
-****************************************************************************/
+ You should have received a copy of the GNU General Public License
+ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ ****************************************************************************/
 
 package com.paddlesandbugs.dahdidahdit.base;
 
@@ -44,6 +44,9 @@ import com.paddlesandbugs.dahdidahdit.network.NetworkListActivity;
 import com.paddlesandbugs.dahdidahdit.onboarding.OnboardingActivity;
 import com.paddlesandbugs.dahdidahdit.params.Field;
 import com.paddlesandbugs.dahdidahdit.selfdefined.SelfdefinedActivity;
+import com.paddlesandbugs.dahdidahdit.settings.CustomCharacterFragment;
+import com.paddlesandbugs.dahdidahdit.settings.CustomCharacterPreference;
+import com.paddlesandbugs.dahdidahdit.settings.CustomCharacterPreference.CustomCharacterDTO;
 import com.paddlesandbugs.dahdidahdit.settings.ReceivedFile;
 import com.paddlesandbugs.dahdidahdit.settings.SettingsActivity;
 import com.paddlesandbugs.dahdidahdit.text.Stopwords;
@@ -51,6 +54,7 @@ import com.paddlesandbugs.dahdidahdit.widget.Widgets;
 
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 
@@ -91,18 +95,106 @@ public class MainActivity extends AbstractNavigationActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        VersionTracking.init(this);
+
         super.onCreate(savedInstanceState);
 
         stopwords.createList(this);
+        final Context context = this;
 
-        VersionTracking.init(this);
-        if (VersionTracking.isFirstStartAfterUpgrade()) {
-            migrate();
-        }
+        setPreferenceDefaults();
+
+        VersionTracking.performUpgrades(this, //
+                new VersionTracking.UpgradeStep() {
+                    @Override
+                    public int getFirstVersionCode() {
+                        return 0;
+                    }
+
+
+                    @Override
+                    public String getName() {
+                        return "Migrate CopyTrainer";
+                    }
+
+
+                    @Override
+                    public void upgrade(SharedPreferences prefs) {
+                        migrateCopyTrainerPrefs(prefs);
+                    }
+
+
+                    private void migrateCopyTrainerPrefs(SharedPreferences prefs) {
+                        if (prefs.contains("copytrainer_current_level")) {
+                            movePrefs("copytrainer_current_level", Field.KOCH_LEVEL.getPrefsKey(context, "copytrainer", "current"));
+                            movePrefs("copytrainer_to_level", Field.KOCH_LEVEL.getPrefsKey(context, "copytrainer", "to"));
+                        }
+                    }
+                },
+                new VersionTracking.UpgradeStep() {
+                    @Override
+                    public int getFirstVersionCode() {
+                        return VersionTracking.VERSION_BEFORE_VERSION_TRACKING + 1;
+                    }
+
+
+                    @Override
+                    public String getName() {
+                        return "Cap CopyTrainer";
+                    }
+
+
+                    @Override
+                    public void upgrade(SharedPreferences p) {
+                        for (Function<Context, CopyTrainer> ct : nameToCopyTrainerProviders.values()) {
+                            final CopyTrainer copyTrainer = ct.apply(context);
+                            final int maxValue = copyTrainer.getSequence().getMax();
+
+                            final String curKey = Field.KOCH_LEVEL.getPrefsKey(copyTrainer, "copytrainer", "current");
+                            final String toKey = Field.KOCH_LEVEL.getPrefsKey(copyTrainer, "copytrainer", "to");
+                            cap(p, curKey, toKey, maxValue);
+                        }
+                    }
+                },
+                new VersionTracking.UpgradeStep() {
+                    @Override
+                    public int getFirstVersionCode() {
+                        return 1_20_00_00;
+                    }
+
+
+                    @Override
+                    public String getName() {
+                        return "Migrate umlauts";
+                    }
+
+
+                    @Override
+                    public void upgrade(SharedPreferences prefs) {
+                        migrateUmlautMorseCodes(prefs);
+                    }
+
+
+                    /**
+                     * The German umlauts have been removed from the MorseCode characters shipped with Dahdidahdit
+                     * but for backwards-compatibility, we add them to the preferences.
+                     * @param prefs
+                     */
+                    private void migrateUmlautMorseCodes(SharedPreferences prefs) {
+                        List<CustomCharacterDTO> list = List.of(
+                                new CustomCharacterDTO("ä", ".-.-"),
+                                new CustomCharacterDTO("ö", "---."),
+                                new CustomCharacterDTO("ü", "..--")
+                        );
+                        new CustomCharacterPreference(context, null).persistList(prefs, list);
+                    }
+                }
+        );
 
         Widgets.init(this);
-        initializePreferences();
+        initializeTrainers();
 
+        CustomCharacterFragment.updateAdditionalMorseCodeCharsFromPrefs(this);
         LearnQCodesTrainer.init(this);
         NetworkConfigDatabase.DBNetworkConfigProvider.create(this).get(1);
 
@@ -166,15 +258,6 @@ public class MainActivity extends AbstractNavigationActivity {
     }
 
 
-    private void migrate() {
-        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
-        if (prefs.contains("copytrainer_current_level")) {
-            movePrefs("copytrainer_current_level", Field.KOCH_LEVEL.getPrefsKey(this, "copytrainer", "current"));
-            movePrefs("copytrainer_to_level", Field.KOCH_LEVEL.getPrefsKey(this, "copytrainer", "to"));
-        }
-    }
-
-
     private void movePrefs(String fromKey, String toKey) {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
         String tmp = prefs.getString(fromKey, null);
@@ -189,23 +272,9 @@ public class MainActivity extends AbstractNavigationActivity {
     }
 
 
-    private void initializePreferences() {
-        setPreferenceDefaults();
-
+    private void initializeTrainers() {
         if (VersionTracking.isVeryFirstStart()) {
             SettingsActivity.updateTrainers(this, null);
-        }
-
-        if (VersionTracking.getPreviousVersionCode() <= VersionTracking.VERSION_BEFORE_VERSION_TRACKING) {
-            SharedPreferences p = PreferenceManager.getDefaultSharedPreferences(this);
-            for (Function<Context, CopyTrainer> ct : nameToCopyTrainerProviders.values()) {
-                final CopyTrainer copyTrainer = ct.apply(this);
-                final int maxValue = copyTrainer.getSequence().getMax();
-
-                final String curKey = Field.KOCH_LEVEL.getPrefsKey(copyTrainer, "copytrainer", "current");
-                final String toKey = Field.KOCH_LEVEL.getPrefsKey(copyTrainer, "copytrainer", "to");
-                cap(p, curKey, toKey, maxValue);
-            }
         }
     }
 
@@ -229,14 +298,15 @@ public class MainActivity extends AbstractNavigationActivity {
             PreferenceManager.setDefaultValues(this, pref, true);
         }
 
+        final SharedPreferences sharedPrefs = PreferenceManager.getDefaultSharedPreferences(this);
+
         final CopyTrainer copyTrainer = getCopyTrainer(this);
         final String key = Field.KOCH_LEVEL.getPrefsKey(copyTrainer, "copytrainer", "to");
-        final String current = PreferenceManager.getDefaultSharedPreferences(this).getString(key, null);
+        final String current = sharedPrefs.getString(key, null);
         if (current == null) {
-            final SharedPreferences.Editor editor = PreferenceManager.getDefaultSharedPreferences(this).edit();
+            final SharedPreferences.Editor editor = sharedPrefs.edit();
             editor.putString(key, Integer.toString(copyTrainer.getSequence().getMax())).apply();
         }
-
     }
 
 
