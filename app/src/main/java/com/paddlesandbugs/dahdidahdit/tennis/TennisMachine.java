@@ -225,7 +225,6 @@ public class TennisMachine {
         GameConfig gameConfig = getGameConfig();
         gameConfig.msgSet = new MessageSet();
         gameConfig.msgSetNo = msgSetNo;
-        System.out.println("MMT::updateMsgSet " + msgSetNo);
         switch (msgSetNo) {
             case 0: {
                 gameConfig.msgSet.name = "Basic";

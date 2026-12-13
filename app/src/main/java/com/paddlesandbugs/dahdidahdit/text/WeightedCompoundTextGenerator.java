@@ -87,7 +87,6 @@ public class WeightedCompoundTextGenerator implements TextGenerator {
      */
     public void setWeight(double weight) {
         this.weight = Math.max(0.0d, Math.min(weight, 1.0d));
-        System.out.println("Set weight to " + this.weight);
     }
 
 
