@@ -34,8 +34,11 @@ import androidx.annotation.NonNull;
 import org.mockito.invocation.InvocationOnMock;
 import org.mockito.stubbing.Answer;
 
+import java.io.BufferedReader;
 import java.io.ByteArrayInputStream;
+import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 
 public class TestingUtils {
@@ -156,5 +159,16 @@ public class TestingUtils {
         };
     }
 
+
+    public static String readResource(String resourceName) {
+        String content;
+        try (InputStream is = TestingUtils.class.getResourceAsStream(resourceName);
+             InputStreamReader isr = new InputStreamReader(is); BufferedReader br = new BufferedReader(isr)) {
+            content = br.lines().collect(StringBuilder::new, StringBuilder::append, StringBuilder::append).toString();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        return content;
+    }
 
 }

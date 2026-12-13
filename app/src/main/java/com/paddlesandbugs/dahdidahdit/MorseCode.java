@@ -37,14 +37,15 @@ import java.util.TreeMap;
 
 public class MorseCode {
 
-    public static final int LETTER = 0b000001;
-    public static final int NUMBER = 0b000010;
-    public static final int SPECIAL = 0b000100;
-    public static final int PROSIGN = 0b001000;
-    public static final int ACCENTED = 0b010000;
-    public static final int INTERNAL = 0b100000;
-    public static final int CONSONANT = 0b1000000;
-    public static final int VOWEL = 0b10000000;
+    public static final int LETTER = 0b0000_0001;
+    public static final int NUMBER = 0b0000_0010;
+    public static final int SPECIAL = 0b0000_0100;
+    public static final int PROSIGN = 0b0000_1000;
+    public static final int ACCENTED = 0b0001_0000;
+    public static final int INTERNAL = 0b0010_0000;
+    public static final int CONSONANT = 0b0100_0000;
+    public static final int VOWEL = 0b1000_0000;
+    public static final int ANY = 0b1111_1111;
 
 
     /**
@@ -153,9 +154,19 @@ public class MorseCode {
         addSimilar("j", "w");
     }
 
+
     public static MorseCode getInstance() {
         return instance;
     }
+
+
+    /**
+     * @return the set of all known characters.
+     */
+    public Set<CharacterData> all() {
+        return collect(ANY);
+    }
+
 
     /**
      * Converts the given plain text to Morse text in the form ".... .-".
@@ -169,6 +180,7 @@ public class MorseCode {
         return exploded.asCWString();
     }
 
+
     public static Set<CharacterData> asSet(String text) {
         Set<CharacterData> set = new HashSet<>();
         for (char c : text.toCharArray()) {
@@ -176,6 +188,7 @@ public class MorseCode {
         }
         return set;
     }
+
 
     public static Set<CharacterData> asSet(CharacterList text) {
         Set<CharacterData> set = new HashSet<>();
@@ -185,6 +198,7 @@ public class MorseCode {
         return set;
     }
 
+
     public static Set<CharacterData> asSet(Collection<CharacterList> lists) {
         Set<CharacterData> set = new HashSet<>();
         for (CharacterList list : lists) {
@@ -193,6 +207,7 @@ public class MorseCode {
         }
         return set;
     }
+
 
     /**
      * Counts the raw Morse characters (w/o white space and counting prosigns as one character) in the string.
@@ -206,6 +221,7 @@ public class MorseCode {
         return l.size();
     }
 
+
     private void addSimilar(String a, String b) {
         final CharacterData t1 = get(a);
         final CharacterData t2 = get(b);
@@ -213,6 +229,7 @@ public class MorseCode {
             similarCharacters.put(t1, t2);
         }
     }
+
 
     private Set<CharacterData> collect(int flags) {
         final Set<CharacterData> toSet = new HashSet<>();
@@ -223,6 +240,7 @@ public class MorseCode {
         }
         return toSet;
     }
+
 
     @SafeVarargs
     private void add(CharacterData d, Set<CharacterData>... additionalSets) {
@@ -240,6 +258,7 @@ public class MorseCode {
         }
     }
 
+
     /**
      * Returns the Morse code character for the given name.
      *
@@ -249,6 +268,7 @@ public class MorseCode {
     public CharacterData get(String name) {
         return nameToData.get(name);
     }
+
 
     /**
      * Returns similar characters.
@@ -260,6 +280,7 @@ public class MorseCode {
         return similarCharacters.get(d);
     }
 
+
     /**
      * Finds the character that belongs to the morse code given in the form "-.-.".
      *
@@ -269,6 +290,7 @@ public class MorseCode {
     public CharacterData morseToText(String morse) {
         return morseToData.get(morse);
     }
+
 
     public CharacterList getCharacters() {
         CharacterList res = new MutableCharacterList();
@@ -369,6 +391,7 @@ public class MorseCode {
         int countChars();
     }
 
+
     public static class CharacterData implements Comparable<CharacterData> {
         private final String plain; // "a"
         private final String cw; // ".-"
@@ -464,6 +487,7 @@ public class MorseCode {
             return imgRsrc;
         }
     }
+
 
     public static abstract class AbstractCharacterList implements CharacterList {
         protected List<CharacterData> data;
@@ -647,6 +671,7 @@ public class MorseCode {
 
     }
 
+
     /**
      * A list of Morse characters.
      */
@@ -705,9 +730,11 @@ public class MorseCode {
             this.data = res;
         }
 
+
         public static CharacterList create(CharacterData... charData) {
             return new MutableCharacterList(Arrays.asList(charData));
         }
+
 
         private Res findProsign(String text, int startPos) {
             Res res = new Res();
@@ -722,28 +749,34 @@ public class MorseCode {
             return res;
         }
 
+
         public CharacterList reverse() {
             return super.reverse();
         }
+
 
         @Override
         protected CharacterList create(List<CharacterData> data) {
             return new MutableCharacterList(data);
         }
 
+
         public ExplodedCharacterList explode() {
             return new ExplodedCharacterList(this);
         }
 
+
         public void clear() {
             data.clear();
         }
+
 
         private static class Res {
             String proSign;
             int endPos;
         }
     }
+
 
     public static class UnmodifiableCharacterList implements CharacterList {
         private final CharacterList delegate;
