@@ -1,0 +1,81 @@
+@startuml
+interface "Iterator<TextGenerator.TextPart>" as TextPartIterator {
+ + TextGenerator.TextPart next()
+}
+
+
+interface TextGenerator extends TextPartIterator {
+ Generates text letter by letter (TextPart by TextPart).
+ ---
+ + int getTextID()
+ + void close()
+ + void setWordLengthMax(int maxWordLength)
+}
+
+
+class "TextGenerator.TextPart" as TextPart {
+ TextPart: a letter/character and if it is printed or not.
+ ---
+ + MorseCode.CharacterData getChar()
+ + boolean isPrinted()
+}
+
+
+abstract class AbstractTextGenerator extends TextGenerator {
+ + int getMaxWordLength()
+}
+
+
+class StaticTextGenerator implements AbstractTextGenerator
+{
+ Emits characters from a predefined text.
+ ---
+ + StaticTextGenerator(String text, boolean repeat)
+}
+
+
+abstract class AbstractWordTextGenerator extends AbstractTextGenerator {
+ Generates complete words character by character.
+ ---
+  # {abstract} MorseCode.CharacterList generateNextWord()
+}
+
+
+class RandomWordTextGenerator implements AbstractWordTextGenerator {
+ Generates words chosen randomly from a set of words.
+ ---
+}
+
+
+class ListRandomWordTextGenerator extends RandomWordTextGenerator {
+ Generates words chosen from a list of language resources:
+ R.raw.headcopy_words_manual, R.raw.headcopy_words_2000.
+ ---
+}
+
+
+class VvvKaArDecorator implements TextGenerator {
+ Prefixes the output of a TextGenerator delegate with "vvv<ka>"
+ and suffixes it with "<ar>".
+ ---
+}
+VvvKaArDecorator --> TextGenerator
+
+
+class CompoundTextGenerator implements TextGenerator {
+ Generates words from multiple randomly selected delegates.
+ ---
+}
+CompoundTextGenerator --> TextGenerator
+
+
+class WeightedCompoundTextGenerator implements TextGenerator {
+ Generates characters from a weighted selection out of two delegates.
+ ---
+ + WeightedCompoundTextGenerator(int textId, TextGenerator generatorA, TextGenerator generatorB)
+}
+WeightedCompoundTextGenerator --> TextGenerator
+
+
+
+@enduml
