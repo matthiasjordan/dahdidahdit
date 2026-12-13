@@ -82,9 +82,9 @@ public class WeightedCompoundTextGeneratorTest extends AbstractTextGeneratorTest
         Map<Character, Double> map = TextTestUtils.runMonteCarlo(sut, 10000);
 
         System.out.println(map);
-        Assert.assertEquals(50000.0d, map.get('a'), 2.0d);
+        Assert.assertEquals(5000.0d, map.get('a'), 2.0d);
         Assert.assertEquals(null, map.get('b'));
-        Assert.assertEquals(50000.0d, map.get(' '), 2.5d);
+        Assert.assertEquals(5000.0d, map.get(' '), 2.5d);
     }
 
     @Test
@@ -172,8 +172,8 @@ public class WeightedCompoundTextGeneratorTest extends AbstractTextGeneratorTest
 
         System.out.println(map);
         Assert.assertEquals(null, map.get('a'));
-        Assert.assertEquals(50000.0d, map.get('b'), 2.0d);
-        Assert.assertEquals(50000.0d, map.get(' '), 2.0d);
+        Assert.assertEquals(5000.0d, map.get('b'), 2.0d);
+        Assert.assertEquals(5000.0d, map.get(' '), 2.0d);
     }
 
 
