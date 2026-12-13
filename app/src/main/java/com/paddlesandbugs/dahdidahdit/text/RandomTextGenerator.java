@@ -53,6 +53,14 @@ public class RandomTextGenerator extends AbstractTextGenerator implements TextGe
     }
 
 
+    /**
+     * Creates a {@link TextGenerator} that emits characters from the given text and whose weights depend on the frequency of the characters in that text.
+     * <p>
+     * The relative frequency of the generated characters is proportional to the relative frequency of the characters in the text.
+     *
+     * @param text the text to base the output on
+     * @return the generator
+     */
     public static TextGenerator createWeightedRandomTextGenerator(String text) {
         if (text == null || text.isBlank()) {
             return new StaticTextGenerator("no text available");
