@@ -44,6 +44,7 @@ import com.paddlesandbugs.dahdidahdit.network.NetworkListActivity;
 import com.paddlesandbugs.dahdidahdit.onboarding.OnboardingActivity;
 import com.paddlesandbugs.dahdidahdit.params.Field;
 import com.paddlesandbugs.dahdidahdit.selfdefined.SelfdefinedActivity;
+import com.paddlesandbugs.dahdidahdit.settings.CustomCharacterFragment;
 import com.paddlesandbugs.dahdidahdit.settings.ReceivedFile;
 import com.paddlesandbugs.dahdidahdit.settings.SettingsActivity;
 import com.paddlesandbugs.dahdidahdit.text.Stopwords;
@@ -103,6 +104,7 @@ public class MainActivity extends AbstractNavigationActivity {
         Widgets.init(this);
         initializePreferences();
 
+        CustomCharacterFragment.updateAdditionalMorseCodeCharsFromPrefs(this);
         LearnQCodesTrainer.init(this);
         NetworkConfigDatabase.DBNetworkConfigProvider.create(this).get(1);
 

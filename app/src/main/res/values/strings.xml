@@ -47,6 +47,9 @@
     <string name="QRM" translatable="false">QRM</string>
     <string name="QRN" translatable="false">QRN</string>
     <string name="mistakes_in_this_session">Mistakes in this session:</string>
+    <string name="custom_letters_title">Custom letters</string>
+    <string name="custom_letters_subtitle">Enter your own letters either as single letters, like \'á\', or as prosigns surrounded by &lt;&gt; like &lt;foo&gt;.</string>
+    <string name="custom_letters_summary">Create your own Morse code letters</string>
 
     <!-- Global Preferences -->
 

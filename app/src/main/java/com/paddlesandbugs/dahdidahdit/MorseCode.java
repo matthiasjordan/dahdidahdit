@@ -34,18 +34,21 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.stream.Collectors;
 
 public class MorseCode {
 
-    public static final int LETTER = 0b0000_0001;
-    public static final int NUMBER = 0b0000_0010;
-    public static final int SPECIAL = 0b0000_0100;
-    public static final int PROSIGN = 0b0000_1000;
-    public static final int ACCENTED = 0b0001_0000;
-    public static final int INTERNAL = 0b0010_0000;
-    public static final int CONSONANT = 0b0100_0000;
-    public static final int VOWEL = 0b1000_0000;
-    public static final int ANY = 0b1111_1111;
+    public static final int LETTER = 0b0000_0000_0001;
+    public static final int NUMBER = 0b0000_0000_0010;
+    public static final int SPECIAL = 0b0000_0000_0100;
+    public static final int PROSIGN = 0b0000_0000_1000;
+    public static final int ACCENTED = 0b0000_0001_0000;
+    public static final int INTERNAL = 0b0000_0010_0000;
+    public static final int CONSONANT = 0b0000_0100_0000;
+    public static final int VOWEL = 0b0000_1000_0000;
+    public static final int ADDITIONAL = 0b1000_0000_0000;
+
+    public static final int ANY = LETTER | NUMBER | SPECIAL | PROSIGN | ACCENTED | INTERNAL | CONSONANT | VOWEL | ADDITIONAL;
 
 
     /**
@@ -129,10 +132,6 @@ public class MorseCode {
         add(new CharacterData("<ch>", "----", "<ch>", 0, PROSIGN));   //
         add(new CharacterData("<sos>", "...---...", "<sos>", 0, PROSIGN)); //
         add(new CharacterData("<err>", "........", "<err>", 0, PROSIGN)); //
-
-        add(new CharacterData("ä", ".-.-", null, 0, ACCENTED));  // ae
-        add(new CharacterData("ö", "---.", null, 0, ACCENTED));  // oe
-        add(new CharacterData("ü", "..--", null, 0, ACCENTED));  // ue
 
         add(WORDBREAK);  // wordbreak
 
@@ -242,20 +241,55 @@ public class MorseCode {
     }
 
 
-    @SafeVarargs
-    private void add(CharacterData d, Set<CharacterData>... additionalSets) {
-        nameToData.put(String.valueOf(d.getPlain()), d);
-        morseToData.put(d.cw, d);
+    private void add(CharacterData d) {
+        nameToData.putIfAbsent(String.valueOf(d.getPlain()), d);
+        morseToData.putIfAbsent(d.cw, d);
 
         if (d.prosign != null) {
-            nameToData.put(d.prosign, d);
+            nameToData.putIfAbsent(d.prosign, d);
         }
+    }
 
-        if (additionalSets != null) {
-            for (Set<CharacterData> additionalSet : additionalSets) {
-                additionalSet.add(d);
+
+    private void removeAdditional() {
+        for (CharacterData c : all()) {
+            if (c.is(ADDITIONAL)) {
+                nameToData.remove(c.plain);
+                if (c.prosign != null) {
+                    nameToData.remove(c.prosign);
+                }
+                morseToData.remove(c.cw);
             }
         }
+    }
+
+
+    /**
+     * Adds a list of characters marked as "additional".
+     * <p>
+     * Every call of this method first removes the existing "additional" characters.
+     *
+     * @param charList the characters to add
+     */
+    public void addAdditional(List<CharacterData> charList) {
+        removeAdditional();
+        for (CharacterData c : charList) {
+            CharacterData cc = CharacterData.copy(c, ADDITIONAL);
+            add(cc);
+        }
+    }
+
+
+    /**
+     * Returns all additional characters.
+     *
+     * @return a list of additional character.
+     */
+    public List<String> getAdditionalCharacters() {
+        return all().stream() //
+                .filter(s -> s.is(ADDITIONAL)) //
+                .map(s -> s.plain) //
+                .collect(Collectors.toList());
     }
 
 
@@ -408,6 +442,11 @@ public class MorseCode {
             this.prosign = prosign;
             this.imgRsrc = rsrc;
             this.flags = flags;
+        }
+
+
+        public static CharacterData copy(CharacterData other, int moreFlags) {
+            return new CharacterData(other.plain, other.cw, other.prosign, other.imgRsrc, other.flags | moreFlags);
         }
 
 

@@ -19,11 +19,19 @@
 package com.paddlesandbugs.dahdidahdit;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.paddlesandbugs.dahdidahdit.MorseCode.CharacterData;
 import com.paddlesandbugs.dahdidahdit.copytrainer.CopyTrainer;
 import com.paddlesandbugs.dahdidahdit.copytrainer.KochSequence;
 
 import org.junit.jupiter.api.Test;
+
+import java.util.List;
 
 public class MorseCodeTest {
 
@@ -57,8 +65,8 @@ public class MorseCodeTest {
 
     @Test
     public void testCharDataEquals() {
-        MorseCode.CharacterData c0 = trainer.getSequence().getChar(0).get(0);
-        MorseCode.CharacterData c1 = trainer.getSequence().getChar(0).get(1);
+        CharacterData c0 = trainer.getSequence().getChar(0).get(0);
+        CharacterData c1 = trainer.getSequence().getChar(0).get(1);
 
         assertEquals(MorseCode.getInstance().get("k"), c0);
         assertEquals(MorseCode.getInstance().get("m"), c1);
@@ -136,4 +144,52 @@ public class MorseCodeTest {
         assertEquals(expected, res);
     }
 
+
+    @Test
+    public void testCharacterDataCopyWithoutFlags() {
+        CharacterData a = MorseCode.getInstance().get("a");
+        CharacterData res = CharacterData.copy(a, 0);
+        assertEquals(a, res);
+    }
+
+
+    @Test
+    public void testCharacterDataCopyWithFlags() {
+        CharacterData a = MorseCode.getInstance().get("a");
+        assertFalse(a.is(MorseCode.ADDITIONAL));
+
+        CharacterData res = CharacterData.copy(a, MorseCode.ADDITIONAL);
+        assertTrue(res.is(MorseCode.ADDITIONAL));
+    }
+
+
+    @Test
+    public void testAddAdditional_charNew__charIsAdded() {
+        CharacterData initialRes = MorseCode.getInstance().get("<foo>");
+        assertNull(initialRes); // <foo> is really not present, yet
+
+        List<CharacterData> list = List.of(new CharacterData("<foo>", "....--", "<foo>", 0, 0));
+        MorseCode.getInstance().addAdditional(list);
+
+        CharacterData resAfterAdd = MorseCode.getInstance().get("<foo>");
+        assertNotNull(resAfterAdd); // <foo> is now present
+        assertEquals("<foo>", resAfterAdd.getProsign());
+        assertEquals("....--", resAfterAdd.getCw());
+    }
+
+
+    @Test
+    public void testAddAdditional_charPresent__charIsNotAdded() {
+        CharacterData initialRes = MorseCode.getInstance().get("a");
+        assertNotNull(initialRes); // a is already present
+
+        List<CharacterData> list = List.of(new CharacterData("a", "....--", "a", 0, 0));
+        MorseCode.getInstance().addAdditional(list);
+
+        CharacterData resAfterAdd = MorseCode.getInstance().get("a");
+        assertNotNull(resAfterAdd); // a is still present
+        assertNull(resAfterAdd.getProsign());
+        assertEquals(".-", resAfterAdd.getCw());
+        assertSame(initialRes, resAfterAdd);
+    }
 }

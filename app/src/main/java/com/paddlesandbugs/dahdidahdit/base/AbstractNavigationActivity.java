@@ -58,6 +58,7 @@ public abstract class AbstractNavigationActivity extends AppCompatActivity {
     protected abstract int getLayoutID();
 
 
+
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         new MenuInflater(this).inflate(getMenuID(), menu);

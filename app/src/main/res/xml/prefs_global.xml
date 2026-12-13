@@ -46,6 +46,14 @@
         />
 
     <Preference
+        app:fragment="com.paddlesandbugs.dahdidahdit.settings.CustomCharacterFragment"
+        app:key="custom_character_header"
+        android:title="@string/custom_letters"
+        app:title="@string/custom_letters"
+        app:summary="@string/custom_letters_summary"
+        />
+
+    <Preference
         app:fragment="com.paddlesandbugs.dahdidahdit.settings.LearningStrategyFragment"
         app:key="learning_strategy_header"
         android:title="@string/learning_strategy"

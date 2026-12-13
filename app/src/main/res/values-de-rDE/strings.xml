@@ -277,5 +277,8 @@
     <string name="paddle_mode">Paddle-Modus</string>
     <string name="darkmode_title">Design</string>
     <string name="onscreen_paddle_type">Art des Bildschirm-Paddles</string>
+    <string name="custom_letters_title">Eigene Zeichen</string>
+    <string name="custom_letters_subtitle">Gib eigene Zeichen ein, entweder als einzelne Zeichen, wie  \'á\', oder Prosigns umschlossen von &lt;&gt; wie z.B. &lt;foo&gt;.</string>
+    <string name="custom_letters_summary">Erstelle eigene Morse-Zeichen</string>
 
 </resources>

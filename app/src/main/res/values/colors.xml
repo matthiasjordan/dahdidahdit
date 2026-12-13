@@ -16,6 +16,7 @@
     <color name="theme_secondary_TextColor">#ff000000</color>
     <color name="theme_inverse_TextColor">#ffffffff</color>
     <color name="theme_error_TextColor">#ffb70000</color>
+    <color name="theme_error_BackgroundColor">#FF5F5F</color>
     <color name="theme_blink0">#00000000</color>
     <color name="theme_blink1">#ff00ffff</color>
     <color name="theme_blink2">#FF763CE3</color>

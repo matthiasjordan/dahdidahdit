@@ -1,20 +1,20 @@
 /****************************************************************************
-    Dahdidahdit - an Android Morse trainer
-    Copyright (C) 2021-2025 Matthias Jordan <matthias@paddlesandbugs.com>
+ Dahdidahdit - an Android Morse trainer
+ Copyright (C) 2021-2025 Matthias Jordan <matthias@paddlesandbugs.com>
 
-    This program is free software: you can redistribute it and/or modify
-    it under the terms of the GNU General Public License as published by
-    the Free Software Foundation, either version 3 of the License, or
-    (at your option) any later version.
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
 
-    This program is distributed in the hope that it will be useful,
-    but WITHOUT ANY WARRANTY; without even the implied warranty of
-    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-    GNU General Public License for more details.
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
 
-    You should have received a copy of the GNU General Public License
-    along with this program.  If not, see <https://www.gnu.org/licenses/>.
-****************************************************************************/
+ You should have received a copy of the GNU General Public License
+ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ ****************************************************************************/
 
 package com.paddlesandbugs.dahdidahdit;
 
@@ -56,7 +56,6 @@ public class Utils {
      * Reads the input stream and returns its content as a string, using UTF-8 encoding.
      *
      * @param is the input stream
-     *
      * @return the resulting string
      */
     public static String toString(InputStream is) {
@@ -78,7 +77,6 @@ public class Utils {
      * Reads the input stream and returns its content as a string, using UTF-8 encoding.
      *
      * @param is the input stream
-     *
      * @return the resulting string
      */
     public static String toString(InputStream is, int max) {
@@ -101,7 +99,6 @@ public class Utils {
      *
      * @param context the context
      * @param rsrcId  the ID of the raw resource
-     *
      * @return the content of that resource as a string
      */
     public static String toString(Context context, int rsrcId) {
@@ -119,7 +116,6 @@ public class Utils {
      * @param context the context
      * @param rsrcId  the ID of the raw resource
      * @param count   how many lines to return
-     *
      * @return the content of that resource as a string
      */
     public static List<String> toString(Context context, int rsrcId, int count) {
@@ -143,54 +139,53 @@ public class Utils {
      *
      * @param context the context
      * @param rsrcId  the ID of the raw resource
-     *
      * @return the content of that resource as a stream of strings
      */
     public static Stream<String> toStream(Context context, int rsrcId) throws IOException {
-            InputStream in_s = context.getResources().openRawResource(rsrcId);
-            InputStreamReader isr = new InputStreamReader(in_s);
-            BufferedReader br = new BufferedReader(isr);
+        InputStream in_s = context.getResources().openRawResource(rsrcId);
+        InputStreamReader isr = new InputStreamReader(in_s);
+        BufferedReader br = new BufferedReader(isr);
 
-            Iterator<String> it = new Iterator<String>() {
+        Iterator<String> it = new Iterator<String>() {
 
-                private String lastRead;
+            private String lastRead;
 
 
-                @Override
-                public boolean hasNext() {
-                    if (lastRead != null) {
-                        return true;
-                    }
-                    try {
-                        lastRead = br.readLine();
-                    } catch (IOException ex) {
-                        lastRead = null;
-                    }
-                    return (lastRead != null);
+            @Override
+            public boolean hasNext() {
+                if (lastRead != null) {
+                    return true;
                 }
-
-
-                @Override
-                public String next() {
-                    if (!hasNext()) {
-                        throw new NoSuchElementException();
-                    }
-                    String n = lastRead;
-                    lastRead = null;
-                    return n.trim();
-                }
-            };
-
-            Stream<String> stream = StreamSupport.stream(Spliterators.spliteratorUnknownSize(it, Spliterator.ORDERED), false).onClose(() -> {
                 try {
-                    br.close();
-                    isr.close();
-                    in_s.close();
-                } catch (IOException e) {
-                    e.printStackTrace();
+                    lastRead = br.readLine();
+                } catch (IOException ex) {
+                    lastRead = null;
                 }
-            });
-            return stream;
+                return (lastRead != null);
+            }
+
+
+            @Override
+            public String next() {
+                if (!hasNext()) {
+                    throw new NoSuchElementException();
+                }
+                String n = lastRead;
+                lastRead = null;
+                return n.trim();
+            }
+        };
+
+        Stream<String> stream = StreamSupport.stream(Spliterators.spliteratorUnknownSize(it, Spliterator.ORDERED), false).onClose(() -> {
+            try {
+                br.close();
+                isr.close();
+                in_s.close();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        });
+        return stream;
 
     }
 
@@ -200,7 +195,6 @@ public class Utils {
      *
      * @param context the Context
      * @param col     the theme's color name
-     *
      * @return the resolved color ID
      */
     public static int getThemeColor(Context context, int col) {
@@ -216,7 +210,6 @@ public class Utils {
      *
      * @param m    the display metrics
      * @param view the view
-     *
      * @return the height
      */
     public static int getMeasuredHeight(DisplayMetrics m, View view) {
@@ -293,6 +286,11 @@ public class Utils {
 
     public static boolean isEmpty(String s) {
         return (s == null) || s.isEmpty();
+    }
+
+
+    public static boolean isBlank(String s) {
+        return isEmpty(s) || (s.isBlank());
     }
 
 }
