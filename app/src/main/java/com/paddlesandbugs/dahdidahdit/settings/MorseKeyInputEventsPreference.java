@@ -42,18 +42,18 @@ import java.util.ArrayList;
 /**
  * Preference widget that saves recorded mouse/keyboard events.
  */
-public class ButtonPreference extends Preference {
+public class MorseKeyInputEventsPreference extends Preference {
 
 
-    public ButtonPreference(@NonNull Context context, @Nullable AttributeSet attrs) {
+    public MorseKeyInputEventsPreference(@NonNull Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
-        setWidgetLayoutResource(R.layout.button_preference);
+        setWidgetLayoutResource(R.layout.morsekeyinputevents_preference);
     }
 
 
-    public ButtonPreference(@NonNull Context context, @Nullable AttributeSet attrs, int defStyleAttr) {
+    public MorseKeyInputEventsPreference(@NonNull Context context, @Nullable AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
-        setWidgetLayoutResource(R.layout.button_preference);
+        setWidgetLayoutResource(R.layout.morsekeyinputevents_preference);
     }
 
 
