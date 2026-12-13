@@ -1,0 +1,27 @@
+@startuml
+
+interface Distributable {
+ ---
+ + Drawable<T> compile()
+ + int size()
+}
+
+interface Drawable<T> {
+ ---
+ + T next()
+}
+
+class Distribution<T> implements Distributable<T> {
+ A weighted random distribution (without memory)
+ of events of type T.
+ ---
+}
+
+class ChainedDistribution<T> implements Distributable<T> {
+ A random distribution of events of type T where the probabilities
+ depend on the history of emitted events.
+ ---
+}
+
+
+@enduml
