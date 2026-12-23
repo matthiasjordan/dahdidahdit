@@ -18,7 +18,7 @@
 
 package com.paddlesandbugs.dahdidahdit.text;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import android.content.Context;
 import android.content.res.Resources;
@@ -27,9 +27,9 @@ import com.paddlesandbugs.dahdidahdit.Distribution;
 import com.paddlesandbugs.dahdidahdit.MorseCode;
 import com.paddlesandbugs.dahdidahdit.TestingUtils;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
 import java.util.HashSet;
@@ -42,13 +42,15 @@ public class CallsignGeneratorTest extends AbstractTextGeneratorTest {
     private Context context;
     private Resources resources;
 
-    @Before
+
+    @BeforeEach
     public void setup() {
         context = Mockito.mock(Context.class);
         resources = Mockito.mock(Resources.class);
         Mockito.when(context.getResources()).thenReturn(resources);
         Mockito.when(resources.openRawResource(Mockito.anyInt())).then(TestingUtils.fakeRawResourceMulti("ab\nba-bc\n1a-1b\n"));
     }
+
 
     @Test
     public void testGenerate1() {
@@ -64,6 +66,7 @@ public class CallsignGeneratorTest extends AbstractTextGeneratorTest {
         }
     }
 
+
     @Test
     public void testGenerate2() {
         // Use actual prefix file to test with production data.
@@ -77,6 +80,7 @@ public class CallsignGeneratorTest extends AbstractTextGeneratorTest {
             assertTrue(res.size() <= 13);
         }
     }
+
 
     @Test
     public void testGenerateAllowedWithoutCoolCallsigns() {
@@ -93,8 +97,9 @@ public class CallsignGeneratorTest extends AbstractTextGeneratorTest {
 
         found.remove(MorseCode.WORDBREAK);
 
-        Assert.assertEquals("bogus callsign found " + res.asString(), allowed, found);
+        Assertions.assertEquals(allowed, found, "bogus callsign found " + res.asString());
     }
+
 
     @Test
     public void testGenerateAllowedWithCoolCallsigns() {
@@ -111,8 +116,9 @@ public class CallsignGeneratorTest extends AbstractTextGeneratorTest {
 
         found.remove(MorseCode.WORDBREAK);
 
-        Assert.assertEquals("bogus callsign found " + res.asString(), allowed, found);
+        Assertions.assertEquals(allowed, found, "bogus callsign found " + res.asString());
     }
+
 
     @Test
     public void testDistribution() {
@@ -125,8 +131,9 @@ public class CallsignGeneratorTest extends AbstractTextGeneratorTest {
             prefixesSeen.add(sut.next());
         }
 
-        Assert.assertEquals(Set.of("ab", "ba", "bb", "bc", "1a", "1b"), prefixesSeen);
+        Assertions.assertEquals(Set.of("ab", "ba", "bb", "bc", "1a", "1b"), prefixesSeen);
     }
+
 
     @Test
     public void testProductionDistribution() {
@@ -143,10 +150,10 @@ public class CallsignGeneratorTest extends AbstractTextGeneratorTest {
         }
 
         // We assume these prefixes to get expanded.
-        Assert.assertTrue(prefixesSeen.contains("ab"));
-        Assert.assertTrue(prefixesSeen.contains("dl"));
+        Assertions.assertTrue(prefixesSeen.contains("ab"));
+        Assertions.assertTrue(prefixesSeen.contains("dl"));
 
-        Assert.assertEquals(785, d.size());
+        Assertions.assertEquals(785, d.size());
     }
 
 
@@ -154,8 +161,8 @@ public class CallsignGeneratorTest extends AbstractTextGeneratorTest {
     public void testCoolCallsign() {
         for (int i = 0; (i < 10000); i++) {
             MorseCode.CharacterList actual = CallsignGenerator.generateCoolCallsign();
-            Assert.assertFalse("is Null", actual == null);
-            Assert.assertFalse("is blank", actual.asString().isBlank());
+            Assertions.assertFalse(actual == null);
+            Assertions.assertFalse(actual.asString().isBlank());
         }
     }
 
@@ -183,7 +190,7 @@ public class CallsignGeneratorTest extends AbstractTextGeneratorTest {
 
         final double percentActual = (double) coolCallsignsSeen / (double) callsignsSeen;
         final double expected = (double) CallsignGenerator.COOL_CALLSIGN_PROBABILITY_PERCENT / 100.0d;
-        Assert.assertEquals("", expected, percentActual, 0.01d);
+        Assertions.assertEquals(expected, percentActual, 0.01d);
     }
 
 }

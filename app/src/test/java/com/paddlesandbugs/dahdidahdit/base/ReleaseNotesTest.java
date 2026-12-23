@@ -18,6 +18,7 @@
 
 package com.paddlesandbugs.dahdidahdit.base;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.any;
 import static org.mockito.Mockito.eq;
 import static org.mockito.Mockito.mock;
@@ -32,22 +33,18 @@ import android.text.Spanned;
 import com.paddlesandbugs.dahdidahdit.R;
 import com.paddlesandbugs.dahdidahdit.TestingUtils;
 
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
-import org.mockito.junit.MockitoJUnitRunner;
 
-@RunWith(MockitoJUnitRunner.class)
 public class ReleaseNotesTest {
 
     @Test
     public void testVersionStringToCode() {
-        Assert.assertEquals(0, ReleaseNotes.versionStringToCode("1"));
-        Assert.assertEquals(0, ReleaseNotes.versionStringToCode("1.2"));
-        Assert.assertEquals(1020300, ReleaseNotes.versionStringToCode("1.2.3"));
-        Assert.assertEquals(1130100, ReleaseNotes.versionStringToCode("1.13.1"));
-        Assert.assertEquals(0, ReleaseNotes.versionStringToCode("1.2.3.4"));
+        assertEquals(0, ReleaseNotes.versionStringToCode("1"));
+        assertEquals(0, ReleaseNotes.versionStringToCode("1.2"));
+        assertEquals(1020300, ReleaseNotes.versionStringToCode("1.2.3"));
+        assertEquals(1130100, ReleaseNotes.versionStringToCode("1.13.1"));
+        assertEquals(0, ReleaseNotes.versionStringToCode("1.2.3.4"));
     }
 
     @Test

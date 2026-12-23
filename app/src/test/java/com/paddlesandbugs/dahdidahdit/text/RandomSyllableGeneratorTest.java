@@ -18,12 +18,12 @@
 
 package com.paddlesandbugs.dahdidahdit.text;
 
-import org.junit.Assert;
-import org.junit.Test;
+import com.paddlesandbugs.dahdidahdit.MorseCode;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import java.util.Set;
-
-import com.paddlesandbugs.dahdidahdit.MorseCode;
 
 public class RandomSyllableGeneratorTest {
 
@@ -36,7 +36,7 @@ public class RandomSyllableGeneratorTest {
         RandomSyllableGenerator sut = new RandomSyllableGenerator(null, false);
         sut.setAllowed(allowed);
 
-        Assert.assertFalse(sut.hasNext());
+        Assertions.assertFalse(sut.hasNext());
 
         StringBuilder b = new StringBuilder();
 
@@ -47,8 +47,8 @@ public class RandomSyllableGeneratorTest {
         }
 
         String generated = b.toString();
-        Assert.assertTrue(generated.isEmpty());
-        Assert.assertFalse(sut.hasNext());
+        Assertions.assertTrue(generated.isEmpty());
+        Assertions.assertFalse(sut.hasNext());
     }
 
 
@@ -70,14 +70,14 @@ public class RandomSyllableGeneratorTest {
         String generated = b.toString();
         System.out.println(generated);
 
-        Assert.assertTrue(generated.length() > COUNT);
+        Assertions.assertTrue(generated.length() > COUNT);
 
         for (MorseCode.CharacterData ch : allowed) {
             generated = generated.replace(ch.getPlain(), "");
         }
         generated = generated.replaceAll(" ", "").trim();
         System.out.println("Cleaned: " + generated);
-        Assert.assertTrue(generated.isEmpty());
+        Assertions.assertTrue(generated.isEmpty());
 
 
     }

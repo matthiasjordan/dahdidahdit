@@ -1,32 +1,28 @@
 /****************************************************************************
-    Dahdidahdit - an Android Morse trainer
-    Copyright (C) 2021-2025 Matthias Jordan <matthias@paddlesandbugs.com>
+ Dahdidahdit - an Android Morse trainer
+ Copyright (C) 2021-2025 Matthias Jordan <matthias@paddlesandbugs.com>
 
-    This program is free software: you can redistribute it and/or modify
-    it under the terms of the GNU General Public License as published by
-    the Free Software Foundation, either version 3 of the License, or
-    (at your option) any later version.
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
 
-    This program is distributed in the hope that it will be useful,
-    but WITHOUT ANY WARRANTY; without even the implied warranty of
-    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-    GNU General Public License for more details.
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
 
-    You should have received a copy of the GNU General Public License
-    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ You should have received a copy of the GNU General Public License
+ along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ****************************************************************************/
 
 package com.paddlesandbugs.dahdidahdit.base;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import android.content.Context;
 
-import org.junit.Assert;
-import org.junit.Test;
-
-import java.util.Map;
-
 import com.paddlesandbugs.dahdidahdit.Distribution;
-import com.paddlesandbugs.dahdidahdit.DistributionTest;
 import com.paddlesandbugs.dahdidahdit.MorseCode;
 import com.paddlesandbugs.dahdidahdit.TestingUtils;
 import com.paddlesandbugs.dahdidahdit.copytrainer.CopyTrainer;
@@ -35,6 +31,10 @@ import com.paddlesandbugs.dahdidahdit.copytrainer.KochSequence;
 import com.paddlesandbugs.dahdidahdit.copytrainer.TextGeneratorFactory;
 import com.paddlesandbugs.dahdidahdit.text.RandomTextGenerator;
 import com.paddlesandbugs.dahdidahdit.text.TextTestUtils;
+
+import org.junit.jupiter.api.Test;
+
+import java.util.Map;
 
 public class ConstantDistributionFunctionTest {
 
@@ -69,11 +69,11 @@ public class ConstantDistributionFunctionTest {
         final Double uCount = res.get(sut.get("u"));
         final Double kCount = res.get(sut.get("k"));
 
-        Assert.assertEquals("lk", 10, lCount / kCount, 1.0d);
-        Assert.assertEquals("uk", 1, uCount / kCount, 1.0d);
-        Assert.assertEquals("lp", 4, lCount / pCount, 1.0d);
-        Assert.assertEquals("tp", 2, tCount / pCount, 1.0d);
-        Assert.assertEquals("lt", 2, lCount / tCount, 1.0d);
+        assertEquals(10.0d, lCount / kCount, 1.0d, "lk");
+        assertEquals(1, uCount / kCount, 1.0d, "uk");
+        assertEquals(4, lCount / pCount, 1.0d, "lp");
+        assertEquals(2, tCount / pCount, 1.0d, "tp");
+        assertEquals(2, lCount / tCount, 1.0d, "lt");
     }
 
 
@@ -96,11 +96,11 @@ public class ConstantDistributionFunctionTest {
         final Double uCount = res.get(sut.get("u"));
         final Double kCount = res.get(sut.get("k"));
 
-        Assert.assertEquals("lk", 9, lCount / kCount, 0.5d);
-        Assert.assertEquals("uk", 1, uCount / kCount, 0.5d);
-        Assert.assertEquals("lp", 4, lCount / pCount, 0.5d);
-        Assert.assertEquals("tp", 2, tCount / pCount, 0.5d);
-        Assert.assertEquals("lt", 2, lCount / tCount, 0.5d);
+        assertEquals(9, lCount / kCount, 0.5d, "lk");
+        assertEquals(1, uCount / kCount, 0.5d, "uk");
+        assertEquals(4, lCount / pCount, 0.5d, "lp");
+        assertEquals(2, tCount / pCount, 0.5d, "tp");
+        assertEquals(2, lCount / tCount, 0.5d, "lt");
     }
 
 
@@ -126,10 +126,10 @@ public class ConstantDistributionFunctionTest {
         final Double kCount = res.get(sut.get("k"));
 
         final double delta = 0.5d;
-        Assert.assertEquals("mk", 2, mCount / kCount, delta);
-        Assert.assertEquals("ru", 2, rCount / uCount, delta);
-        Assert.assertEquals("rm", 4, rCount / mCount, delta);
-        Assert.assertEquals("rk", 8, rCount / kCount, delta);
+        assertEquals(2, mCount / kCount, delta, "mk");
+        assertEquals(2, rCount / uCount, delta, "ru");
+        assertEquals(4, rCount / mCount, delta, "rm");
+        assertEquals(8, rCount / kCount, delta, "rk");
     }
 
 }

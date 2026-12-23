@@ -51,8 +51,8 @@ import com.paddlesandbugs.dahdidahdit.TestingUtils;
 import com.paddlesandbugs.dahdidahdit.text.TextGenerator;
 import com.paddlesandbugs.dahdidahdit.text.TextTestUtils;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import java.util.Set;
 
@@ -159,14 +159,14 @@ public class HeadcopyLearningStrategyTest {
 
         TextGenerator textGen = sut.getSessionConfig().morsePlayerConfig.textGenerator;
         String text = TextTestUtils.pullString(textGen, 1000);
-        Assert.assertNotEquals("At least 1 char is pulled", 0, text.length());
+        Assertions.assertNotEquals(0, text.length(), "At least 1 char is pulled");
         onlyContains(allowed, text);
 
     }
 
     private static void onlyContains(Set<Character> allowed, String text) {
         if (allowed != null) {
-            text.chars().forEach(c -> Assert.assertTrue((char) c + " allowed?", allowed.contains((char) c)));
+            text.chars().forEach(c -> Assertions.assertTrue(allowed.contains((char) c), (char) c + " allowed?"));
         }
     }
 

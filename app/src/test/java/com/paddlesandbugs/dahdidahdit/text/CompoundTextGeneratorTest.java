@@ -18,8 +18,8 @@
 
 package com.paddlesandbugs.dahdidahdit.text;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 public class CompoundTextGeneratorTest {
 
@@ -33,9 +33,9 @@ public class CompoundTextGeneratorTest {
 
         String str = TextTestUtils.pullString(sut, 10000);
 
-        Assert.assertTrue(str.contains("abc"));
-        Assert.assertTrue(str.contains("123"));
-        Assert.assertEquals(text1.length() + 1 + text2.length(), str.length());
+        Assertions.assertTrue(str.contains("abc"));
+        Assertions.assertTrue(str.contains("123"));
+        Assertions.assertEquals(text1.length() + 1 + text2.length(), str.length());
     }
 
     @Test
@@ -48,9 +48,9 @@ public class CompoundTextGeneratorTest {
 
         String str = TextTestUtils.pullString(sut, 10000);
 
-        Assert.assertTrue(str.contains("abc"));
-        Assert.assertTrue(str.contains("123"));
-        Assert.assertEquals(text1.length() + 1 + text2.length(), str.length());
+        Assertions.assertTrue(str.contains("abc"));
+        Assertions.assertTrue(str.contains("123"));
+        Assertions.assertEquals(text1.length() + 1 + text2.length(), str.length());
     }
 
 
@@ -66,8 +66,8 @@ public class CompoundTextGeneratorTest {
 
             String str = TextTestUtils.pullString(sut, 100);
 
-            Assert.assertTrue(str.contains("abc"));
-            Assert.assertTrue(str.contains("123"));
+            Assertions.assertTrue(str.contains("abc"));
+            Assertions.assertTrue(str.contains("123"));
 
             if (str.contains("abc 123")) {
                 text1Found = true;
@@ -77,8 +77,8 @@ public class CompoundTextGeneratorTest {
             }
         }
 
-        Assert.assertTrue(text1Found);
-        Assert.assertTrue(text2Found);
+        Assertions.assertTrue(text1Found);
+        Assertions.assertTrue(text2Found);
     }
 
 
@@ -91,10 +91,10 @@ public class CompoundTextGeneratorTest {
 
         String str = TextTestUtils.pullString(sut, 10000);
 
-        Assert.assertTrue(str.contains("abc"));
-        Assert.assertTrue(str.contains("123"));
-        Assert.assertTrue(str.contains("abc 123"));
-        Assert.assertTrue(str.contains("abc 456"));
+        Assertions.assertTrue(str.contains("abc"));
+        Assertions.assertTrue(str.contains("123"));
+        Assertions.assertTrue(str.contains("abc 123"));
+        Assertions.assertTrue(str.contains("abc 456"));
     }
 
 }

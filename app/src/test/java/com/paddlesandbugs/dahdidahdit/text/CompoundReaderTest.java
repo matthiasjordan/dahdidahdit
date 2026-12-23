@@ -18,8 +18,10 @@
 
 package com.paddlesandbugs.dahdidahdit.text;
 
-import org.junit.Assert;
-import org.junit.Test;
+import static org.junit.jupiter.api.Assertions.fail;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.io.Reader;
@@ -30,19 +32,19 @@ public class CompoundReaderTest {
     @Test
     public void test0() {
         Reader sut = new CompoundReader();
-        Assert.assertEquals("", flush(sut));
+        Assertions.assertEquals("", flush(sut));
     }
 
     @Test
     public void test1() {
         Reader sut = new CompoundReader(new StringReader("hello"));
-        Assert.assertEquals("hello", flush(sut));
+        Assertions.assertEquals("hello", flush(sut));
     }
 
     @Test
     public void test3() {
         Reader sut = new CompoundReader(new StringReader("hello"),new StringReader(" "),new StringReader("world"));
-        Assert.assertEquals("hello world", flush(sut));
+        Assertions.assertEquals("hello world", flush(sut));
     }
 
     @Test
@@ -50,8 +52,8 @@ public class CompoundReaderTest {
         Reader sut = new CompoundReader(new StringReader("hello"),new StringReader(" "),new StringReader("world"));
         char[] buffer = "123456789".toCharArray();
         int numRead = sut.read(buffer, 1, 7);
-        Assert.assertEquals(7, numRead);
-        Assert.assertEquals("1hello w9", new String(buffer));
+        Assertions.assertEquals(7, numRead);
+        Assertions.assertEquals("1hello w9", new String(buffer));
     }
 
     @Test
@@ -59,8 +61,8 @@ public class CompoundReaderTest {
         Reader sut = new CompoundReader(new StringReader("hello"),new StringReader(" "),new StringReader("world"));
         char[] buffer = "123456789".toCharArray();
         int numRead = sut.read(buffer, 1, 15);
-        Assert.assertEquals(8, numRead);
-        Assert.assertEquals("1hello wo", new String(buffer));
+        Assertions.assertEquals(8, numRead);
+        Assertions.assertEquals("1hello wo", new String(buffer));
     }
 
     @Test
@@ -68,8 +70,8 @@ public class CompoundReaderTest {
         Reader sut = new CompoundReader(new StringReader("hello"),new StringReader(" "),new StringReader("world"));
         char[] buffer = "123456789".toCharArray();
         int numRead = sut.read(buffer, 2, 1);
-        Assert.assertEquals(1, numRead);
-        Assert.assertEquals("12h456789", new String(buffer));
+        Assertions.assertEquals(1, numRead);
+        Assertions.assertEquals("12h456789", new String(buffer));
     }
 
     @Test
@@ -77,8 +79,8 @@ public class CompoundReaderTest {
         Reader sut = new CompoundReader(new StringReader("hello"),new StringReader(" "),new StringReader("world"));
         char[] buffer = "123456789".toCharArray();
         int numRead = sut.read(buffer);
-        Assert.assertEquals(9, numRead);
-        Assert.assertEquals("hello wor", new String(buffer));
+        Assertions.assertEquals(9, numRead);
+        Assertions.assertEquals("hello wor", new String(buffer));
     }
 
 
@@ -91,7 +93,7 @@ public class CompoundReaderTest {
                 out.append((char) c);
             }
         } catch (IOException e) {
-            Assert.fail("Exception + " + e.getMessage());
+            fail("Exception + " + e.getMessage());
         }
 
 

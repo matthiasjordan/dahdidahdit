@@ -24,18 +24,18 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 
-import org.junit.Assert;
-import org.junit.Test;
-import org.mockito.Mockito;
-
-import java.util.concurrent.atomic.AtomicReference;
-
 import com.paddlesandbugs.dahdidahdit.MorseCode;
 import com.paddlesandbugs.dahdidahdit.R;
 import com.paddlesandbugs.dahdidahdit.TestingUtils;
 import com.paddlesandbugs.dahdidahdit.base.LearningValue;
 import com.paddlesandbugs.dahdidahdit.network.MorseTennis;
 import com.paddlesandbugs.dahdidahdit.network.mopp.Packet;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
+
+import java.util.concurrent.atomic.AtomicReference;
 
 public class MorseTennisTest {
 
@@ -85,16 +85,16 @@ public class MorseTennisTest {
         MorseTennis sut = new MorseTennis(this::sender, this::printer, gameState::set).start(mockContext, wpm);
 
         send(sut, "cq");
-        Assert.assertEquals("", sent.toString());
+        Assertions.assertEquals("", sent.toString());
 
         send(sut, "mt");
-        Assert.assertEquals("", sent.toString());
+        Assertions.assertEquals("", sent.toString());
 
         send(sut, "de");
-        Assert.assertEquals("", sent.toString());
+        Assertions.assertEquals("", sent.toString());
 
         send(sut, "aa1a");
-        Assert.assertEquals("cq mt de aa1a", sent.toString());
+        Assertions.assertEquals("cq mt de aa1a", sent.toString());
 
         // Invite sent
         clear();
@@ -106,21 +106,21 @@ public class MorseTennisTest {
         // aa1a starts
 
         send(sut, "bb1b");
-        Assert.assertEquals("", sent.toString());
+        Assertions.assertEquals("", sent.toString());
 
         send(sut, "de");
-        Assert.assertEquals("", sent.toString());
+        Assertions.assertEquals("", sent.toString());
 
         send(sut, "aa1a");
-        Assert.assertEquals("bb1b de aa1a", sent.toString());
+        Assertions.assertEquals("bb1b de aa1a", sent.toString());
 
         clear();
 
         send(sut, "foo");
-        Assert.assertEquals("", sent.toString());
+        Assertions.assertEquals("", sent.toString());
 
         send(sut, "foo");
-        Assert.assertEquals("foo", sent.toString());
+        Assertions.assertEquals("foo", sent.toString());
 
 
     }

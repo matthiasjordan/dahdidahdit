@@ -18,20 +18,20 @@
 
 package com.paddlesandbugs.dahdidahdit.params;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import android.content.Context;
 
-import org.junit.Test;
-
-import java.util.function.Function;
-
 import com.paddlesandbugs.dahdidahdit.TestingUtils;
 import com.paddlesandbugs.dahdidahdit.base.DefaultLearningStrategy;
 import com.paddlesandbugs.dahdidahdit.copytrainer.CopyTrainer;
 import com.paddlesandbugs.dahdidahdit.copytrainer.LearningSequence;
+
+import org.junit.jupiter.api.Test;
+
+import java.util.function.Function;
 
 public class FieldTest {
 

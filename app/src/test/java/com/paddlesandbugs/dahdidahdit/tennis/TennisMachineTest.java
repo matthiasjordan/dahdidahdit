@@ -18,9 +18,9 @@
 
 package com.paddlesandbugs.dahdidahdit.tennis;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -43,38 +43,38 @@ public class TennisMachineTest {
 
 
     private static void assertStates(TennisMachine sutA, String aState, TennisMachine sutB, String bState) {
-        Assert.assertEquals(aState, sutA.getState());
-        Assert.assertEquals(bState, sutB.getState());
+        Assertions.assertEquals(aState, sutA.getState());
+        Assertions.assertEquals(bState, sutB.getState());
     }
 
 
     private static void assertStates(TennisMachine sutA, String aState, TennisMachine sutB, String bState, TennisMachine sutC, String cState) {
-        Assert.assertEquals(aState, sutA.getState());
-        Assert.assertEquals(bState, sutB.getState());
-        Assert.assertEquals(cState, sutC.getState());
+        Assertions.assertEquals(aState, sutA.getState());
+        Assertions.assertEquals(bState, sutB.getState());
+        Assertions.assertEquals(cState, sutC.getState());
     }
 
 
     private static void assertGameState(TennisMachine sut, String dxcall, int dxp, String uscall, int usp, String challenge) {
-        Assert.assertEquals(dxcall, sut.getGameState().dx.call);
-        Assert.assertEquals((short) dxp, sut.getGameState().dx.points);
-        Assert.assertEquals(uscall, sut.getGameState().us.call);
-        Assert.assertEquals((short) usp, sut.getGameState().us.points);
-        Assert.assertEquals(challenge, sut.getGameState().challenge);
+        Assertions.assertEquals(dxcall, sut.getGameState().dx.call);
+        Assertions.assertEquals((short) dxp, sut.getGameState().dx.points);
+        Assertions.assertEquals(uscall, sut.getGameState().us.call);
+        Assertions.assertEquals((short) usp, sut.getGameState().us.points);
+        Assertions.assertEquals(challenge, sut.getGameState().challenge);
     }
 
 
     private static void assertGameState(TennisMachine sut, String state, String dxcall, int dxp, String uscall, int usp, String challenge) {
-        Assert.assertEquals(state, sut.getState());
-        Assert.assertEquals(dxcall, sut.getGameState().dx.call);
-        Assert.assertEquals((short) dxp, sut.getGameState().dx.points);
-        Assert.assertEquals(uscall, sut.getGameState().us.call);
-        Assert.assertEquals((short) usp, sut.getGameState().us.points);
-        Assert.assertEquals(challenge, sut.getGameState().challenge);
+        Assertions.assertEquals(state, sut.getState());
+        Assertions.assertEquals(dxcall, sut.getGameState().dx.call);
+        Assertions.assertEquals((short) dxp, sut.getGameState().dx.points);
+        Assertions.assertEquals(uscall, sut.getGameState().us.call);
+        Assertions.assertEquals((short) usp, sut.getGameState().us.points);
+        Assertions.assertEquals(challenge, sut.getGameState().challenge);
     }
 
 
-    @Before
+    @BeforeEach
     public void setup() {
         sutA = create("A");
         sutB = create("B");
@@ -103,7 +103,7 @@ public class TennisMachineTest {
         send(sutA, "cq mt de aa1a");
 
         // B receives
-        Assert.assertEquals("cq mt de aa1a", sutB.getLastMessageReceived());
+        Assertions.assertEquals("cq mt de aa1a", sutB.getLastMessageReceived());
 
         // Test state
         assertStates(sutA, "StateInviteSent", sutB, "StateInviteReceived");
@@ -118,7 +118,7 @@ public class TennisMachineTest {
         send(sutB, "aa1a de bb1b");
 
         // A receives
-        Assert.assertEquals("aa1a de bb1b", sutA.getLastMessageReceived());
+        Assertions.assertEquals("aa1a de bb1b", sutA.getLastMessageReceived());
 
         // Test state
         assertStates(sutA, "StateInviteAccepted", sutB, "StateInviteAnswered");
@@ -133,7 +133,7 @@ public class TennisMachineTest {
         send(sutA, "bb1b de aa1a");
 
         // B receives
-        Assert.assertEquals("bb1b de aa1a", sutB.getLastMessageReceived());
+        Assertions.assertEquals("bb1b de aa1a", sutB.getLastMessageReceived());
 
         // Test state
         assertStates(sutA, "StateStartRoundSender", sutB, "StateStartRoundReceiver");
@@ -148,7 +148,7 @@ public class TennisMachineTest {
         send(sutA, "a1 a1");
 
         // B receives
-        Assert.assertEquals("a1", sutB.getLastMessageReceived());
+        Assertions.assertEquals("a1", sutB.getLastMessageReceived());
 
         // Test state
         assertStates(sutA, "StateWaitForAnswer", sutB, "StateChallengeReceived");
@@ -163,7 +163,7 @@ public class TennisMachineTest {
         send(sutB, "ax");
 
         // A receives
-        Assert.assertEquals("ax", sutA.getLastMessageReceived());
+        Assertions.assertEquals("ax", sutA.getLastMessageReceived());
 
         // Test state
         assertStates(sutA, "StateStartRoundReceiver", sutB, "StateStartRoundSender");
@@ -178,7 +178,7 @@ public class TennisMachineTest {
         send(sutB, "a2 a2");
 
         // A receives - challenge
-        Assert.assertEquals("a2", sutA.getLastMessageReceived());
+        Assertions.assertEquals("a2", sutA.getLastMessageReceived());
 
         // Test state
         assertStates(sutA, "StateChallengeReceived", sutB, "StateWaitForAnswer");
@@ -193,7 +193,7 @@ public class TennisMachineTest {
         send(sutA, "a2");
 
         // B receives -
-        Assert.assertEquals("a2", sutB.getLastMessageReceived());
+        Assertions.assertEquals("a2", sutB.getLastMessageReceived());
 
         // Test state
         assertStates(sutA, "StateStartRoundSender", sutB, "StateStartRoundReceiver");
@@ -208,7 +208,7 @@ public class TennisMachineTest {
         send(sutA, "a3 a3");
 
         // B receives - nothing
-        Assert.assertEquals("a3", sutB.getLastMessageReceived());
+        Assertions.assertEquals("a3", sutB.getLastMessageReceived());
 
         // Test state
         assertStates(sutA, "StateWaitForAnswer", sutB, "StateChallengeReceived");
@@ -223,7 +223,7 @@ public class TennisMachineTest {
         send(sutB, "a3");
 
         // A receives
-        Assert.assertEquals("a3", sutA.getLastMessageReceived());
+        Assertions.assertEquals("a3", sutA.getLastMessageReceived());
 
         // Test state
         assertStates(sutA, "StateStartRoundReceiver", sutB, "StateStartRoundSender");
@@ -238,7 +238,7 @@ public class TennisMachineTest {
         send(sutB, "a4 a4");
 
         // A receives
-        Assert.assertEquals("a4", sutA.getLastMessageReceived());
+        Assertions.assertEquals("a4", sutA.getLastMessageReceived());
 
         // Test state
         assertStates(sutA, "StateChallengeReceived", sutB, "StateWaitForAnswer");
@@ -253,7 +253,7 @@ public class TennisMachineTest {
         send(sutA, "ax");
 
         // B receives
-        Assert.assertEquals("ax", sutB.getLastMessageReceived());
+        Assertions.assertEquals("ax", sutB.getLastMessageReceived());
 
         // Test state
         assertStates(sutA, "StateStartRoundSender", sutB, "StateStartRoundReceiver");
@@ -268,7 +268,7 @@ public class TennisMachineTest {
         send(sutA, "a5 aa");
 
         // B receives - nothing
-        Assert.assertEquals("ax", sutB.getLastMessageReceived());
+        Assertions.assertEquals("ax", sutB.getLastMessageReceived());
 
         // Test state
         assertStates(sutA, "StateStartRoundSender", sutB, "StateStartRoundReceiver");
@@ -283,7 +283,7 @@ public class TennisMachineTest {
         send(sutA, "a5 a5");
 
         // B receives - nothing
-        Assert.assertEquals("a5", sutB.getLastMessageReceived());
+        Assertions.assertEquals("a5", sutB.getLastMessageReceived());
 
         // Test state
         assertStates(sutA, "StateWaitForAnswer", sutB, "StateChallengeReceived");
@@ -298,7 +298,7 @@ public class TennisMachineTest {
         send(sutB, "ax");
 
         // A receives
-        Assert.assertEquals("ax", sutA.getLastMessageReceived());
+        Assertions.assertEquals("ax", sutA.getLastMessageReceived());
 
         // Test state
         assertStates(sutA, "StateStartRoundReceiver", sutB, "StateStartRoundSender");

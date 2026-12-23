@@ -18,11 +18,11 @@
 
 package com.paddlesandbugs.dahdidahdit.sound;
 
-import static org.junit.Assert.assertEquals;
-
-import org.junit.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import com.paddlesandbugs.dahdidahdit.MorseCode;
+
+import org.junit.jupiter.api.Test;
 
 public class MorseTimingTest {
     @Test

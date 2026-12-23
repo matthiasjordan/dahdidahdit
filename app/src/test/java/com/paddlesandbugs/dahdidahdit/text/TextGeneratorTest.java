@@ -18,8 +18,8 @@
 
 package com.paddlesandbugs.dahdidahdit.text;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
 import java.util.HashSet;
@@ -38,7 +38,7 @@ public class TextGeneratorTest {
             fetchedWords.add(word);
         }
 
-        Assert.assertEquals(new HashSet<>(Arrays.asList("abc", "def", "ghi", "jkl")), fetchedWords);
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("abc", "def", "ghi", "jkl")), fetchedWords);
     }
 
 
@@ -64,7 +64,7 @@ public class TextGeneratorTest {
         // Close on 3,
         // fetch last word on 4
         // generator closed on 5
-        Assert.assertEquals(5, i);
+        Assertions.assertEquals(5, i);
     }
 
 }

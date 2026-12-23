@@ -20,8 +20,8 @@ package com.paddlesandbugs.dahdidahdit.text;
 
 import android.database.Cursor;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
 public class RssTextGeneratorTest {
@@ -47,7 +47,7 @@ public class RssTextGeneratorTest {
             b.append(next.getChar());
         }
 
-        Assert.assertEquals("title 1 = text 1 = title 2 = text 2 = title 3 = text 3", b.toString());
+        Assertions.assertEquals("title 1 = text 1 = title 2 = text 2 = title 3 = text 3", b.toString());
 
     }
 }

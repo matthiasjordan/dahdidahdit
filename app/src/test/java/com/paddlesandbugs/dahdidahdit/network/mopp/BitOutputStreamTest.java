@@ -20,8 +20,8 @@ package com.paddlesandbugs.dahdidahdit.network.mopp;
 
 import static com.paddlesandbugs.dahdidahdit.TestingUtils.toHexString;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 /**
  * Tests {@link BitOutputStream}.
@@ -104,7 +104,7 @@ public class BitOutputStreamTest {
 
     private void check(byte[] res, String expected) {
         final String f = toHexString(res);
-        Assert.assertEquals(expected, f);
+        Assertions.assertEquals(expected, f);
     }
 
 

@@ -20,19 +20,17 @@ package com.paddlesandbugs.dahdidahdit.text;
 
 import android.content.Context;
 
-import org.junit.After;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import com.paddlesandbugs.dahdidahdit.TestingUtils;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
 import java.util.HashSet;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Stream;
-
-import com.paddlesandbugs.dahdidahdit.TestingUtils;
 
 public class ListRandomWordTextGeneratorTest extends AbstractTextGeneratorTest {
 
@@ -42,7 +40,7 @@ public class ListRandomWordTextGeneratorTest extends AbstractTextGeneratorTest {
     private Stopwords stopwords;
 
 
-    @Before
+    @BeforeEach
     public void setup() {
         context = TestingUtils.createContextMock();
         stopwords = Mockito.mock(Stopwords.class);
@@ -58,8 +56,8 @@ public class ListRandomWordTextGeneratorTest extends AbstractTextGeneratorTest {
         String res = TextTestUtils.pullString(sut, CHARS_TO_PULL);
         Set<String> uniqueWords = TextTestUtils.uniqueWords(res);
 
-        Assert.assertEquals(3, uniqueWords.size());
-        uniqueWords.forEach(word -> Assert.assertTrue(word.endsWith("1")));
+        Assertions.assertEquals(3, uniqueWords.size());
+        uniqueWords.forEach(word -> Assertions.assertTrue(word.endsWith("1")));
     }
 
 
@@ -71,7 +69,7 @@ public class ListRandomWordTextGeneratorTest extends AbstractTextGeneratorTest {
         String res = TextTestUtils.pullString(sut, CHARS_TO_PULL);
         Set<String> uniqueWords = TextTestUtils.uniqueWords(res);
 
-        Assert.assertEquals(7, uniqueWords.size());
+        Assertions.assertEquals(7, uniqueWords.size());
         AtomicBoolean found1 = new AtomicBoolean();
         AtomicBoolean found2 = new AtomicBoolean();
         uniqueWords.forEach(word -> {
@@ -83,8 +81,8 @@ public class ListRandomWordTextGeneratorTest extends AbstractTextGeneratorTest {
             }
 
         });
-        Assert.assertTrue(found1.get());
-        Assert.assertTrue(found2.get());
+        Assertions.assertTrue(found1.get());
+        Assertions.assertTrue(found2.get());
     }
 
 
@@ -96,19 +94,19 @@ public class ListRandomWordTextGeneratorTest extends AbstractTextGeneratorTest {
         Set<String> uniqueWords = TextTestUtils.uniqueWords(res);
 
         // Test that all words are used
-        Assert.assertEquals(5, uniqueWords.size());
-        Assert.assertTrue(uniqueWords.contains("a"));
-        Assert.assertTrue(uniqueWords.contains("b"));
-        Assert.assertTrue(uniqueWords.contains("c"));
-        Assert.assertTrue(uniqueWords.contains("d"));
-        Assert.assertTrue(uniqueWords.contains("e"));
+        Assertions.assertEquals(5, uniqueWords.size());
+        Assertions.assertTrue(uniqueWords.contains("a"));
+        Assertions.assertTrue(uniqueWords.contains("b"));
+        Assertions.assertTrue(uniqueWords.contains("c"));
+        Assertions.assertTrue(uniqueWords.contains("d"));
+        Assertions.assertTrue(uniqueWords.contains("e"));
 
         // Test that words occur in sequences other than that in the input stream
-        Assert.assertTrue(res.contains("a c"));
-        Assert.assertTrue(res.contains("a d"));
-        Assert.assertTrue(res.contains("b a"));
-        Assert.assertTrue(res.contains("d a"));
-        Assert.assertTrue(res.contains("a b"));
+        Assertions.assertTrue(res.contains("a c"));
+        Assertions.assertTrue(res.contains("a d"));
+        Assertions.assertTrue(res.contains("b a"));
+        Assertions.assertTrue(res.contains("d a"));
+        Assertions.assertTrue(res.contains("a b"));
     }
 
 
@@ -120,7 +118,7 @@ public class ListRandomWordTextGeneratorTest extends AbstractTextGeneratorTest {
         Set<String> uniqueWords = TextTestUtils.uniqueWords(res);
 
         // Test that all of the 2 words are used
-        Assert.assertEquals(2, uniqueWords.size());
+        Assertions.assertEquals(2, uniqueWords.size());
     }
 
 
@@ -135,14 +133,14 @@ public class ListRandomWordTextGeneratorTest extends AbstractTextGeneratorTest {
             sets.add(uniqueWords);
         }
         // Test that we get different sets out of this when we run the generator multiple times.
-        Assert.assertNotEquals(1, sets.size());
+        Assertions.assertNotEquals(1, sets.size());
 
         Set<String> charsSeen = new HashSet<>();
         for (Set<String> set : sets) {
             set.stream().forEach(c -> charsSeen.add(c));
         }
 
-        Assert.assertEquals(5, charsSeen.size());
+        Assertions.assertEquals(5, charsSeen.size());
     }
 
 }

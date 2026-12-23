@@ -20,16 +20,15 @@ package com.paddlesandbugs.dahdidahdit.params;
 
 import android.content.Context;
 
-import org.junit.Assert;
-import org.junit.Test;
-import org.mockito.Mockito;
-
-import java.util.Arrays;
-import java.util.List;
-
 import com.paddlesandbugs.dahdidahdit.TestingUtils;
 import com.paddlesandbugs.dahdidahdit.copytrainer.CopyTrainerParams;
 import com.paddlesandbugs.dahdidahdit.copytrainer.CopyTrainerParamsFaded;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+
+import java.util.Arrays;
+import java.util.List;
 
 public class ParameterFaderTest {
 
@@ -73,7 +72,7 @@ public class ParameterFaderTest {
         List<ParameterFader.FadeStep> res = sut.fade(config, from.toMap(), to.toMap());
 
         System.out.println(res);
-        Assert.assertEquals(Arrays.asList(kochStep, kochStep, kochStep, kochStep), res);
+        Assertions.assertEquals(Arrays.asList(kochStep, kochStep, kochStep, kochStep), res);
     }
 
 
@@ -97,7 +96,7 @@ public class ParameterFaderTest {
         List<ParameterFader.FadeStep> res = sut.fade(config, from.toMap(), to.toMap());
 
         System.out.println(res);
-        Assert.assertEquals(Arrays.asList(kochStep, kochStep, kochStep, kochStep), res);
+        Assertions.assertEquals(Arrays.asList(kochStep, kochStep, kochStep, kochStep), res);
     }
 
 
@@ -121,7 +120,7 @@ public class ParameterFaderTest {
         List<ParameterFader.FadeStep> res = sut.fade(config, from.toMap(), to.toMap());
 
         System.out.println(res);
-        Assert.assertEquals(Arrays.asList(wpmStep, wpmStep), res);
+        Assertions.assertEquals(Arrays.asList(wpmStep, wpmStep), res);
     }
 
 
@@ -153,7 +152,7 @@ public class ParameterFaderTest {
         List<ParameterFader.FadeStep> res = sut.fade(config, from.toMap(), to.toMap());
 
         System.out.println(res);
-        Assert.assertEquals(Arrays.asList(wpmStep, wpmStep), res);
+        Assertions.assertEquals(Arrays.asList(wpmStep, wpmStep), res);
     }
 
 
@@ -187,8 +186,8 @@ public class ParameterFaderTest {
         List<ParameterFader.FadeStep> res = sut.fade(config, from.toMap(), to.toMap());
 
         System.out.println(res);
-        Assert.assertEquals("Koch steps", 4, count(res, Field.KOCH_LEVEL));
-        Assert.assertEquals("WPM steps", 2, count(res, Field.WPM));
+        Assertions.assertEquals(4, count(res, Field.KOCH_LEVEL), "Koch steps");
+        Assertions.assertEquals(2, count(res, Field.WPM), "WPM steps");
     }
 
 
@@ -225,7 +224,7 @@ public class ParameterFaderTest {
         List<ParameterFader.FadeStep> res = sut.fade(config, from.toMap(), to.toMap());
 
         System.out.println(res);
-        Assert.assertEquals(Arrays.asList(kochStep, kochStep, kochStep, kochStep, wpmStep, wpmStep), res);
+        Assertions.assertEquals(Arrays.asList(kochStep, kochStep, kochStep, kochStep, wpmStep, wpmStep), res);
     }
 
 
@@ -266,7 +265,7 @@ public class ParameterFaderTest {
         List<ParameterFader.FadeStep> res = sut.fade(config, from.toMap(), to.toMap());
 
         System.out.println(res);
-        Assert.assertEquals(Arrays.asList(kochStep, kochStep, wpmStep, wpmStep), res);
+        Assertions.assertEquals(Arrays.asList(kochStep, kochStep, wpmStep, wpmStep), res);
     }
 
 
@@ -314,7 +313,7 @@ public class ParameterFaderTest {
         List<ParameterFader.FadeStep> res = sut.fade(config, from.toMap(), to.toMap());
 
         System.out.println(res);
-        Assert.assertEquals(Arrays.asList(wpmStep, kochStep, wpmStep, kochStep), res);
+        Assertions.assertEquals(Arrays.asList(wpmStep, kochStep, wpmStep, kochStep), res);
     }
 
 
@@ -357,7 +356,7 @@ public class ParameterFaderTest {
         List<ParameterFader.FadeStep> res = sut.fade(config, from.toMap(), to.toMap());
 
         System.out.println(res);
-        Assert.assertEquals(Arrays.asList(wpmStep, wpmStep, effwpmStep, effwpmStep), res);
+        Assertions.assertEquals(Arrays.asList(wpmStep, wpmStep, effwpmStep, effwpmStep), res);
     }
 
 
@@ -375,14 +374,14 @@ public class ParameterFaderTest {
     @Test
     public void testFadeSequenceAsString0() {
         ParameterFader.FadeSequence sut = new ParameterFader.FadeSequence();
-        Assert.assertEquals("", sut.asString());
+        Assertions.assertEquals("", sut.asString());
     }
 
 
     @Test
     public void testFadeSequenceAsString1() {
         ParameterFader.FadeSequence sut = new ParameterFader.FadeSequence(kochStep, kochStep, wpmStepm2);
-        Assert.assertEquals("k 1;k 1;w -2", sut.asString());
+        Assertions.assertEquals("k 1;k 1;w -2", sut.asString());
     }
 
 
@@ -390,7 +389,7 @@ public class ParameterFaderTest {
     public void testFadeSequenceFromString0() {
         ParameterFader.FadeSequence expected = new ParameterFader.FadeSequence();
         ParameterFader.FadeSequence res = ParameterFader.FadeSequence.fromString("");
-        Assert.assertEquals(expected, res);
+        Assertions.assertEquals(expected, res);
     }
 
 
@@ -398,7 +397,7 @@ public class ParameterFaderTest {
     public void testFadeSequenceFromString1() {
         ParameterFader.FadeSequence expected = new ParameterFader.FadeSequence(kochStep, kochStep, wpmStepm2);
         ParameterFader.FadeSequence res = ParameterFader.FadeSequence.fromString("k 1;k 1;w -2");
-        Assert.assertEquals(expected, res);
+        Assertions.assertEquals(expected, res);
     }
 
 }

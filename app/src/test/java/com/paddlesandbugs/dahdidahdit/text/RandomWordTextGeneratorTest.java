@@ -18,13 +18,13 @@
 
 package com.paddlesandbugs.dahdidahdit.text;
 
-import org.junit.Assert;
-import org.junit.Test;
+import com.paddlesandbugs.dahdidahdit.MorseCode;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import java.util.HashSet;
 import java.util.Set;
-
-import com.paddlesandbugs.dahdidahdit.MorseCode;
 
 public class RandomWordTextGeneratorTest extends AbstractTextGeneratorTest {
 
@@ -51,9 +51,9 @@ public class RandomWordTextGeneratorTest extends AbstractTextGeneratorTest {
         System.out.println(res);
 
         // Hypothesis: we find all the words in the list
-        Assert.assertTrue(res.contains("abc"));
-        Assert.assertFalse(res.contains("def"));
-        Assert.assertFalse(res.contains("ghi"));
+        Assertions.assertTrue(res.contains("abc"));
+        Assertions.assertFalse(res.contains("def"));
+        Assertions.assertFalse(res.contains("ghi"));
     }
 
     @Test
@@ -83,9 +83,9 @@ public class RandomWordTextGeneratorTest extends AbstractTextGeneratorTest {
         System.out.println(res);
 
         // Hypothesis: we find all the words in the list
-        Assert.assertTrue(res.contains("abc"));
-        Assert.assertTrue(res.contains("def"));
-        Assert.assertFalse(res.contains("ghi"));
+        Assertions.assertTrue(res.contains("abc"));
+        Assertions.assertTrue(res.contains("def"));
+        Assertions.assertFalse(res.contains("ghi"));
     }
 
 
@@ -102,7 +102,7 @@ public class RandomWordTextGeneratorTest extends AbstractTextGeneratorTest {
 
         StringBuilder b = new StringBuilder();
 
-        Assert.assertFalse(sut.hasNext());
+        Assertions.assertFalse(sut.hasNext());
 
         int i = 0;
         while (sut.hasNext() && (i++ < 20000)) {
@@ -115,9 +115,9 @@ public class RandomWordTextGeneratorTest extends AbstractTextGeneratorTest {
         System.out.println(res);
 
         // Hypothesis: we find all the words in the list
-        Assert.assertFalse(res.contains("abc"));
-        Assert.assertFalse(res.contains("def"));
-        Assert.assertFalse(res.contains("ghi"));
+        Assertions.assertFalse(res.contains("abc"));
+        Assertions.assertFalse(res.contains("def"));
+        Assertions.assertFalse(res.contains("ghi"));
     }
 
     @Test
@@ -135,15 +135,15 @@ public class RandomWordTextGeneratorTest extends AbstractTextGeneratorTest {
         String res = b.toString();
 
         // Hypothesis: we find all the words in the list
-        Assert.assertTrue(res.contains("abc"));
-        Assert.assertTrue(res.contains("def"));
-        Assert.assertTrue(res.contains("ghi"));
+        Assertions.assertTrue(res.contains("abc"));
+        Assertions.assertTrue(res.contains("def"));
+        Assertions.assertTrue(res.contains("ghi"));
 
         // Hypothesis: we find the words in an order that is not in the input
-        Assert.assertTrue(res.contains("abc ghi"));
-        Assert.assertTrue(res.contains("def abc"));
-        Assert.assertTrue(res.contains("ghi abc"));
-        Assert.assertTrue(res.contains("ghi def"));
+        Assertions.assertTrue(res.contains("abc ghi"));
+        Assertions.assertTrue(res.contains("def abc"));
+        Assertions.assertTrue(res.contains("ghi abc"));
+        Assertions.assertTrue(res.contains("ghi def"));
     }
 
 
@@ -177,8 +177,8 @@ public class RandomWordTextGeneratorTest extends AbstractTextGeneratorTest {
 
         final String s = b.toString();
         System.out.println(s.length());
-        Assert.assertTrue("Aborted", s.length() < 350);
-        Assert.assertTrue("Ends with full word", s.endsWith(" abcde") || s.endsWith(" fghij") || s.endsWith(" klmno"));
+        Assertions.assertTrue( s.length() < 350,"Aborted");
+        Assertions.assertTrue(s.endsWith(" abcde") || s.endsWith(" fghij") || s.endsWith(" klmno"), "Ends with full word");
 
     }
 }

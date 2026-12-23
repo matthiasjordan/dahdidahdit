@@ -18,8 +18,8 @@
 
 package com.paddlesandbugs.dahdidahdit.network.mopp;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 /**
  * Tests {@link BitInputStream}.
@@ -35,7 +35,7 @@ public class BitInputStreamTest {
             res[i] = sut.getBit();
         }
 
-        Assert.assertArrayEquals(new int[]{0, 1, 1, 1, 1, 0, 1, 0, -1, -1}, res);
+        Assertions.assertArrayEquals(new int[]{0, 1, 1, 1, 1, 0, 1, 0, -1, -1}, res);
     }
 
 
@@ -47,7 +47,7 @@ public class BitInputStreamTest {
             res[i] = sut.getBit();
         }
 
-        Assert.assertArrayEquals(new int[]{1, 1, 1, 1, 1, 1, 1, 1, -1, -1}, res);
+        Assertions.assertArrayEquals(new int[]{1, 1, 1, 1, 1, 1, 1, 1, -1, -1}, res);
     }
 
 
@@ -59,7 +59,7 @@ public class BitInputStreamTest {
             res[i] = sut.getBit();
         }
 
-        Assert.assertArrayEquals(new int[]{//
+        Assertions.assertArrayEquals(new int[]{//
                 0, 1, 1, 1, //
                 1, 0, 1, 0, //
                 1, 1, 1, 1, //
@@ -72,7 +72,7 @@ public class BitInputStreamTest {
     public void testGetBits1() {
         BitInputStream sut = new BitInputStream(new byte[]{0x7a, -1});
         int res = sut.getBits(2);
-        Assert.assertEquals(0b000001, res);
+        Assertions.assertEquals(0b000001, res);
     }
 
 
@@ -80,7 +80,7 @@ public class BitInputStreamTest {
     public void testGetBits2() {
         BitInputStream sut = new BitInputStream(new byte[]{0x7a, -1});
         int res = sut.getBits(3);
-        Assert.assertEquals(0b000011, res);
+        Assertions.assertEquals(0b000011, res);
     }
 
 
@@ -88,7 +88,7 @@ public class BitInputStreamTest {
     public void testGetBits3() {
         BitInputStream sut = new BitInputStream(new byte[]{0x7a, -1});
         int res = sut.getBits(6);
-        Assert.assertEquals(0b011110, res);
+        Assertions.assertEquals(0b011110, res);
     }
 
 

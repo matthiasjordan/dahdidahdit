@@ -18,13 +18,13 @@
 
 package com.paddlesandbugs.dahdidahdit.text;
 
-import static org.junit.Assert.assertArrayEquals;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -74,7 +74,7 @@ public class TextTestUtilsTest {
     }
 
 
-    @Ignore
+    @Disabled
     @Test
     public void testGTest1() {
         Map<Character, Integer> test = TextTestUtils.countCharsInt("aaaabbccccddde");
@@ -100,7 +100,7 @@ public class TextTestUtilsTest {
     }
 
 
-    @Ignore
+    @Disabled
     @Test
     public void testGTestAcceptNull_accepted() {
         Map<Character, Integer> test = TextTestUtils.countCharsInt("aaaabbccccddde");

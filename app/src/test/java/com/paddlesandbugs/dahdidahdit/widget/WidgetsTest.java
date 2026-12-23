@@ -1,25 +1,25 @@
 /****************************************************************************
-    Dahdidahdit - an Android Morse trainer
-    Copyright (C) 2021-2025 Matthias Jordan <matthias@paddlesandbugs.com>
+ Dahdidahdit - an Android Morse trainer
+ Copyright (C) 2021-2025 Matthias Jordan <matthias@paddlesandbugs.com>
 
-    This program is free software: you can redistribute it and/or modify
-    it under the terms of the GNU General Public License as published by
-    the Free Software Foundation, either version 3 of the License, or
-    (at your option) any later version.
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
 
-    This program is distributed in the hope that it will be useful,
-    but WITHOUT ANY WARRANTY; without even the implied warranty of
-    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-    GNU General Public License for more details.
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
 
-    You should have received a copy of the GNU General Public License
-    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ You should have received a copy of the GNU General Public License
+ along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ****************************************************************************/
 
 package com.paddlesandbugs.dahdidahdit.widget;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import java.util.concurrent.TimeUnit;
 
@@ -35,9 +35,9 @@ public class WidgetsTest {
         data.nowPracticedMs = 1_000_000;
         Widgets.updatePracticed(data);
 
-        Assert.assertEquals("daysInARow", 1, data.daysInARow);
-        Assert.assertEquals("maxDaysInARow", 1, data.maxDaysInARow);
-        Assert.assertEquals("lastPracticedMs", data.nowPracticedMs, data.lastPracticedMs);
+        Assertions.assertEquals(1, data.daysInARow);
+        Assertions.assertEquals(1, data.maxDaysInARow);
+        Assertions.assertEquals(data.nowPracticedMs, data.lastPracticedMs);
     }
 
 
@@ -51,9 +51,9 @@ public class WidgetsTest {
         data.nowPracticedMs = 1_000_000 + TimeUnit.DAYS.toMillis(1);
         Widgets.updatePracticed(data);
 
-        Assert.assertEquals("daysInARow", 2, data.daysInARow);
-        Assert.assertEquals("maxDaysInARow", 2, data.maxDaysInARow);
-        Assert.assertEquals("lastPracticedMs", data.nowPracticedMs, data.lastPracticedMs);
+        Assertions.assertEquals(2, data.daysInARow);
+        Assertions.assertEquals(2, data.maxDaysInARow);
+        Assertions.assertEquals(data.nowPracticedMs, data.lastPracticedMs);
     }
 
 
@@ -70,9 +70,9 @@ public class WidgetsTest {
         data.nowPracticedMs = 1_000_000 + TimeUnit.DAYS.toMillis(2);
         Widgets.updatePracticed(data);
 
-        Assert.assertEquals("daysInARow", 3, data.daysInARow);
-        Assert.assertEquals("maxDaysInARow", 3, data.maxDaysInARow);
-        Assert.assertEquals("lastPracticedMs", data.nowPracticedMs, data.lastPracticedMs);
+        Assertions.assertEquals(3, data.daysInARow);
+        Assertions.assertEquals(3, data.maxDaysInARow);
+        Assertions.assertEquals(data.nowPracticedMs, data.lastPracticedMs);
     }
 
 
@@ -95,9 +95,9 @@ public class WidgetsTest {
         data.nowPracticedMs = 1_000_000 + TimeUnit.DAYS.toMillis(4);
         Widgets.updatePracticed(data);
 
-        Assert.assertEquals("daysInARow", 1, data.daysInARow);
-        Assert.assertEquals("maxDaysInARow", 3, data.maxDaysInARow);
-        Assert.assertEquals("lastPracticedMs", data.nowPracticedMs, data.lastPracticedMs);
+        Assertions.assertEquals(1, data.daysInARow);
+        Assertions.assertEquals(3, data.maxDaysInARow);
+        Assertions.assertEquals(data.nowPracticedMs, data.lastPracticedMs);
     }
 
 
@@ -123,9 +123,9 @@ public class WidgetsTest {
         data.nowPracticedMs = 1_000_000 + TimeUnit.DAYS.toMillis(5);
         Widgets.updatePracticed(data);
 
-        Assert.assertEquals("daysInARow", 2, data.daysInARow);
-        Assert.assertEquals("maxDaysInARow", 3, data.maxDaysInARow);
-        Assert.assertEquals("lastPracticedMs", data.nowPracticedMs, data.lastPracticedMs);
+        Assertions.assertEquals(2, data.daysInARow);
+        Assertions.assertEquals(3, data.maxDaysInARow);
+        Assertions.assertEquals(data.nowPracticedMs, data.lastPracticedMs);
     }
 
 
@@ -157,9 +157,9 @@ public class WidgetsTest {
         data.nowPracticedMs = 1_000_000 + TimeUnit.DAYS.toMillis(7);
         Widgets.updatePracticed(data);
 
-        Assert.assertEquals("daysInARow", 4, data.daysInARow);
-        Assert.assertEquals("maxDaysInARow", 4, data.maxDaysInARow);
-        Assert.assertEquals("lastPracticedMs", data.nowPracticedMs, data.lastPracticedMs);
+        Assertions.assertEquals(4, data.daysInARow);
+        Assertions.assertEquals(4, data.maxDaysInARow);
+        Assertions.assertEquals(data.nowPracticedMs, data.lastPracticedMs);
     }
 
 
@@ -173,8 +173,8 @@ public class WidgetsTest {
 
         Widgets.resetDaysInARow(data);
 
-        Assert.assertEquals("",0, data.daysInARow);
-        Assert.assertEquals("",4, data.maxDaysInARow);
+        Assertions.assertEquals(0, data.daysInARow);
+        Assertions.assertEquals(4, data.maxDaysInARow);
     }
 
 

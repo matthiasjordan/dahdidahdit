@@ -18,6 +18,7 @@
 
 package com.paddlesandbugs.dahdidahdit.copytrainer;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
@@ -35,8 +36,8 @@ import com.paddlesandbugs.dahdidahdit.TestingUtils;
 import com.paddlesandbugs.dahdidahdit.text.TextGenerator;
 import com.paddlesandbugs.dahdidahdit.text.TextTestUtils;
 
-import org.junit.Assert;
-import org.junit.Test;
+
+import org.junit.jupiter.api.Test;
 
 import java.util.Map;
 import java.util.Set;
@@ -70,7 +71,7 @@ public class CopyTrainerListLearningStrategyTest {
         System.out.println(actualChars);
 
         final Set<MorseCode.CharacterData> expectedChars = levelChars.asSet();
-        Assert.assertEquals(expectedChars, actualChars);
+        assertEquals(expectedChars, actualChars);
     }
 
 

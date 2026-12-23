@@ -30,8 +30,8 @@ import com.paddlesandbugs.dahdidahdit.MorseCode;
 import com.paddlesandbugs.dahdidahdit.R;
 import com.paddlesandbugs.dahdidahdit.TestingUtils;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import java.util.HashSet;
 import java.util.Map;
@@ -58,10 +58,10 @@ public class NaturalLanguageTextGeneratorTest extends AbstractTextGeneratorTest 
 
         Map<String, Double> map = TextTestUtils.runMonteCarlo(sut.compile());
 
-        Assert.assertEquals(4.0d, map.get("l") / map.get("e"), 1.0d);
-        Assert.assertEquals(1.0d, map.get("a") / map.get("e"), 1.0d);
-        Assert.assertEquals(1.0d, map.get("o") / map.get("e"), 1.0d);
-        Assert.assertEquals(2.0d, map.get("h") / map.get("e"), 1.0d);
+        Assertions.assertEquals(4.0d, map.get("l") / map.get("e"), 1.0d);
+        Assertions.assertEquals(1.0d, map.get("a") / map.get("e"), 1.0d);
+        Assertions.assertEquals(1.0d, map.get("o") / map.get("e"), 1.0d);
+        Assertions.assertEquals(2.0d, map.get("h") / map.get("e"), 1.0d);
     }
 
 
@@ -112,17 +112,17 @@ public class NaturalLanguageTextGeneratorTest extends AbstractTextGeneratorTest 
         expectedSet.addAll(additionalSet);
 
         // Make sure all expected characters are there.
-        Assert.assertEquals(expectedSet, actualSet);
+        Assertions.assertEquals(expectedSet, actualSet);
 
         // Make sure individual character frequencies are okay.
-        Assert.assertEquals(4.0d, map.get("l") / map.get("e"), 1.0d);
-        Assert.assertEquals(1.0d, map.get("a") / map.get("e"), 1.0d);
-        Assert.assertEquals(1.0d, map.get("o") / map.get("e"), 1.0d);
-        Assert.assertEquals(2.0d, map.get("h") / map.get("e"), 1.0d);
+        Assertions.assertEquals(4.0d, map.get("l") / map.get("e"), 1.0d);
+        Assertions.assertEquals(1.0d, map.get("a") / map.get("e"), 1.0d);
+        Assertions.assertEquals(1.0d, map.get("o") / map.get("e"), 1.0d);
+        Assertions.assertEquals(2.0d, map.get("h") / map.get("e"), 1.0d);
 
-        Assert.assertEquals(1.0d, map.get(".") / map.get("@"), 1.0d);
-        Assert.assertEquals(1.0d, map.get("/") / map.get("@"), 1.0d);
-        Assert.assertEquals(1.0d, map.get("=") / map.get("@"), 1.0d);
+        Assertions.assertEquals(1.0d, map.get(".") / map.get("@"), 1.0d);
+        Assertions.assertEquals(1.0d, map.get("/") / map.get("@"), 1.0d);
+        Assertions.assertEquals(1.0d, map.get("=") / map.get("@"), 1.0d);
 
         AtomicReference<Double> mainFreq = new AtomicReference<>(0.0d);
         AtomicReference<Double> additionalFreq = new AtomicReference<>(0.0d);
@@ -142,8 +142,8 @@ public class NaturalLanguageTextGeneratorTest extends AbstractTextGeneratorTest 
         final double totalFreq = mainFreq.get() + additionalFreq.get();
 
         // Make sure that character frequencies over subsets (main, additional) are as specified.
-        Assert.assertEquals((100.0d - (double) additionalPercentage) / 100.0d, mainFreq.get() / totalFreq, 0.05d);
-        Assert.assertEquals((double) additionalPercentage /100.0d, additionalFreq.get() / totalFreq, 0.05d);
+        Assertions.assertEquals((100.0d - (double) additionalPercentage) / 100.0d, mainFreq.get() / totalFreq, 0.05d);
+        Assertions.assertEquals((double) additionalPercentage /100.0d, additionalFreq.get() / totalFreq, 0.05d);
     }
 
 
@@ -169,11 +169,11 @@ public class NaturalLanguageTextGeneratorTest extends AbstractTextGeneratorTest 
 
         Map<String, Double> map = TextTestUtils.runMonteCarlo(sut.compile());
 
-        Assert.assertEquals(2.0d, map.get("ll") / map.get("lo"), 1.0d);
-        Assert.assertEquals(1.0d, map.get("lo") / map.get("el"), 0.50d);
-        Assert.assertEquals(1.0d, map.get("lo") / map.get("ha"), 0.50d);
-        Assert.assertEquals(1.0d, map.get("lo") / map.get("he"), 0.50d);
-        Assert.assertEquals(1.0d, map.get("lo") / map.get("al"), 0.50d);
+        Assertions.assertEquals(2.0d, map.get("ll") / map.get("lo"), 1.0d);
+        Assertions.assertEquals(1.0d, map.get("lo") / map.get("el"), 0.50d);
+        Assertions.assertEquals(1.0d, map.get("lo") / map.get("ha"), 0.50d);
+        Assertions.assertEquals(1.0d, map.get("lo") / map.get("he"), 0.50d);
+        Assertions.assertEquals(1.0d, map.get("lo") / map.get("al"), 0.50d);
     }
 
 
@@ -191,11 +191,11 @@ public class NaturalLanguageTextGeneratorTest extends AbstractTextGeneratorTest 
 
         Map<Character, Double> map = TextTestUtils.runMonteCarlo(sut);
 
-        Assert.assertEquals(4.0d, map.get('l') / map.get('e'), 1.0d);
-        Assert.assertEquals(1.0d, map.get('a') / map.get('e'), 1.0d);
-        Assert.assertEquals(1.0d, map.get('o') / map.get('e'), 1.0d);
-        Assert.assertEquals(2.0d, map.get('h') / map.get('e'), 1.0d);
-        Assert.assertEquals(3.0d, map.get(' ') / map.get('e'), 1.0d);
+        Assertions.assertEquals(4.0d, map.get('l') / map.get('e'), 1.0d);
+        Assertions.assertEquals(1.0d, map.get('a') / map.get('e'), 1.0d);
+        Assertions.assertEquals(1.0d, map.get('o') / map.get('e'), 1.0d);
+        Assertions.assertEquals(2.0d, map.get('h') / map.get('e'), 1.0d);
+        Assertions.assertEquals(3.0d, map.get(' ') / map.get('e'), 1.0d);
     }
 
 
@@ -211,11 +211,11 @@ public class NaturalLanguageTextGeneratorTest extends AbstractTextGeneratorTest 
 
         Map<Character, Double> map = TextTestUtils.runMonteCarlo(sut);
 
-        Assert.assertEquals(Set.of('h', 'a', 'l', ' '), map.keySet());
-        Assert.assertEquals(4.0d, map.get('l') / map.get('a'), 1.5d);
-        Assert.assertEquals(1.0d, map.get('a') / map.get('a'), 1.0d);
-        Assert.assertEquals(2.0d, map.get('h') / map.get('a'), 1.0d);
-        Assert.assertEquals(2.0d, map.get(' ') / map.get('a'), 1.0d);
+        Assertions.assertEquals(Set.of('h', 'a', 'l', ' '), map.keySet());
+        Assertions.assertEquals(4.0d, map.get('l') / map.get('a'), 1.5d);
+        Assertions.assertEquals(1.0d, map.get('a') / map.get('a'), 1.0d);
+        Assertions.assertEquals(2.0d, map.get('h') / map.get('a'), 1.0d);
+        Assertions.assertEquals(2.0d, map.get(' ') / map.get('a'), 1.0d);
     }
 
     @Test
@@ -230,11 +230,11 @@ public class NaturalLanguageTextGeneratorTest extends AbstractTextGeneratorTest 
 
         Map<Character, Double> map = TextTestUtils.runMonteCarlo(sut);
 
-        Assert.assertEquals(Set.of('h', 'a', 'l', ' '), map.keySet());
-        Assert.assertEquals(4.0d, map.get('l') / map.get('a'), 1.5d);
-        Assert.assertEquals(1.0d, map.get('a') / map.get('a'), 1.0d);
-        Assert.assertEquals(2.0d, map.get('h') / map.get('a'), 1.0d);
-        Assert.assertEquals(2.0d, map.get(' ') / map.get('a'), 1.0d);
+        Assertions.assertEquals(Set.of('h', 'a', 'l', ' '), map.keySet());
+        Assertions.assertEquals(4.0d, map.get('l') / map.get('a'), 1.5d);
+        Assertions.assertEquals(1.0d, map.get('a') / map.get('a'), 1.0d);
+        Assertions.assertEquals(2.0d, map.get('h') / map.get('a'), 1.0d);
+        Assertions.assertEquals(2.0d, map.get(' ') / map.get('a'), 1.0d);
     }
 
     @Test
@@ -247,7 +247,7 @@ public class NaturalLanguageTextGeneratorTest extends AbstractTextGeneratorTest 
         NaturalLanguageTextGenerator sut = new NaturalLanguageTextGenerator(context, 3, null, 0);
 
         Map<Character, Double> map = TextTestUtils.runMonteCarlo(sut);
-        Assert.assertEquals(0, map.size());
+        Assertions.assertEquals(0, map.size());
     }
 
 }

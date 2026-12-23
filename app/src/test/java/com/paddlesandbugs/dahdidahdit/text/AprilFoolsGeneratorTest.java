@@ -20,12 +20,12 @@ package com.paddlesandbugs.dahdidahdit.text;
 
 import android.content.Context;
 
-import org.junit.Assert;
-import org.junit.Test;
-
 import com.paddlesandbugs.dahdidahdit.MorseCode;
 import com.paddlesandbugs.dahdidahdit.R;
 import com.paddlesandbugs.dahdidahdit.TestingUtils;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 public class AprilFoolsGeneratorTest extends AbstractTextGeneratorTest {
 
@@ -39,12 +39,12 @@ public class AprilFoolsGeneratorTest extends AbstractTextGeneratorTest {
         final String res = s.asString();
         System.out.println(res);
 
-        Assert.assertTrue(res.indexOf(AprilFoolsGenerator.msg) == 10);
+        Assertions.assertTrue(res.indexOf(AprilFoolsGenerator.msg) == 10);
     }
 
 
     @Test
     public void testId() {
-        Assert.assertEquals(R.string.text_generator_mode_random, new AprilFoolsGenerator(CONTEXT).getTextID());
+        Assertions.assertEquals(R.string.text_generator_mode_random, new AprilFoolsGenerator(CONTEXT).getTextID());
     }
 }

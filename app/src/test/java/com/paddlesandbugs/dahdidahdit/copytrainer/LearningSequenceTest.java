@@ -24,8 +24,8 @@ import com.paddlesandbugs.dahdidahdit.MorseCode;
 import com.paddlesandbugs.dahdidahdit.TestingUtils;
 import com.paddlesandbugs.dahdidahdit.base.MainActivity;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -59,6 +59,6 @@ public class LearningSequenceTest {
 
         Set<MorseCode.CharacterData> rest = new HashSet<>(COMPLETE);
         rest.removeAll(found);
-        Assert.assertTrue("Sequence " + sequence.getClass().getSimpleName() + " left over: " + rest, found.containsAll(COMPLETE));
+        Assertions.assertTrue(found.containsAll(COMPLETE), "Sequence " + sequence.getClass().getSimpleName() + " left over: " + rest);
     }
 }

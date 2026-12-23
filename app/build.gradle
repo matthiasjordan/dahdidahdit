@@ -1,6 +1,7 @@
 plugins {
     id 'com.android.application'
     id "com.github.hierynomus.license" version "0.16.1"
+    id "de.mannodermaus.android-junit" version "2.0.2"
 }
 
 tasks.configureEach { task ->
@@ -10,7 +11,7 @@ tasks.configureEach { task ->
 
     if (task.name == 'assembleRelease') {
 //        task.dependsOn('connectedAndroidTest')
-        task.dependsOn('testReleaseUnitTest')
+        task.dependsOn('testDebugUnitTest')
     }
 
     if (task.name == 'assembleDebug') {
@@ -79,6 +80,12 @@ android {
         targetCompatibility JavaVersion.VERSION_11
     }
 
+    testOptions {
+        unitTests.all {
+            useJUnitPlatform()
+        }
+    }
+
     buildFeatures {
         viewBinding true
         buildConfig = true
@@ -105,8 +112,9 @@ dependencies {
     implementation "androidx.room:room-runtime:$room_version"
     annotationProcessor "androidx.room:room-compiler:$room_version"
 
-    testImplementation 'junit:junit:4.13.2'
-    testImplementation 'org.mockito:mockito-core:5.21.0'
+    testImplementation "org.junit.jupiter:junit-jupiter:6.1.3"
+    testImplementation(platform("org.junit:junit-bom:6.1.3"))
+    testImplementation 'org.mockito:mockito-core:5.25.0'
 }
 
 

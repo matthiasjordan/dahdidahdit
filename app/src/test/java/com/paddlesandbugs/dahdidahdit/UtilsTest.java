@@ -20,8 +20,10 @@ package com.paddlesandbugs.dahdidahdit;
 
 import android.content.Context;
 
-import org.junit.Assert;
-import org.junit.Test;
+import com.paddlesandbugs.dahdidahdit.text.Stopwords;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
 import java.io.IOException;
@@ -29,8 +31,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Stream;
-
-import com.paddlesandbugs.dahdidahdit.text.Stopwords;
 
 public class UtilsTest {
 
@@ -43,7 +43,7 @@ public class UtilsTest {
 
         List<String> lines = new ArrayList<>();
         str.forEach(lines::add);
-        Assert.assertEquals(Arrays.asList("hallo1","foo1","bar1","baz1","radio1","test1"), lines);
+        Assertions.assertEquals(Arrays.asList("hallo1","foo1","bar1","baz1","radio1","test1"), lines);
     }
 
 }

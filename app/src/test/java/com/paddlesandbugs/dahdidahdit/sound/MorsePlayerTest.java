@@ -18,8 +18,8 @@
 
 package com.paddlesandbugs.dahdidahdit.sound;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 public class MorsePlayerTest {
 
@@ -35,11 +35,11 @@ public class MorsePlayerTest {
 
         MorsePlayer.mix(sample, vol);
 
-        Assert.assertEquals(0, sample[0]);
-        Assert.assertEquals(100, sample[1]);
-        Assert.assertEquals(Short.MAX_VALUE / 10, sample[2]);
-        Assert.assertEquals(Short.MAX_VALUE / 2, sample[3]);
-        Assert.assertEquals(Short.MAX_VALUE, sample[4]);
+        Assertions.assertEquals(0, sample[0]);
+        Assertions.assertEquals(100, sample[1]);
+        Assertions.assertEquals(Short.MAX_VALUE / 10, sample[2]);
+        Assertions.assertEquals(Short.MAX_VALUE / 2, sample[3]);
+        Assertions.assertEquals(Short.MAX_VALUE, sample[4]);
     }
 
 
@@ -55,11 +55,11 @@ public class MorsePlayerTest {
 
         MorsePlayer.mix(sample, vol);
 
-        Assert.assertEquals(0, sample[0]);
-        Assert.assertEquals(49, sample[1]);
-        Assert.assertEquals(Short.MAX_VALUE / 10 / 2 - 1, sample[2]);
-        Assert.assertEquals(Short.MAX_VALUE / 2 / 2, sample[3]);
-        Assert.assertEquals(Short.MAX_VALUE / 2, sample[4]);
+        Assertions.assertEquals(0, sample[0]);
+        Assertions.assertEquals(49, sample[1]);
+        Assertions.assertEquals(Short.MAX_VALUE / 10 / 2 - 1, sample[2]);
+        Assertions.assertEquals(Short.MAX_VALUE / 2 / 2, sample[3]);
+        Assertions.assertEquals(Short.MAX_VALUE / 2, sample[4]);
     }
 
 
@@ -75,11 +75,11 @@ public class MorsePlayerTest {
 
         MorsePlayer.mix(sample, vol);
 
-        Assert.assertEquals(0, sample[0]);
-        Assert.assertEquals(0, sample[1]);
-        Assert.assertEquals(0, sample[2]);
-        Assert.assertEquals(0, sample[3]);
-        Assert.assertEquals(0, sample[4]);
+        Assertions.assertEquals(0, sample[0]);
+        Assertions.assertEquals(0, sample[1]);
+        Assertions.assertEquals(0, sample[2]);
+        Assertions.assertEquals(0, sample[3]);
+        Assertions.assertEquals(0, sample[4]);
     }
 
 }

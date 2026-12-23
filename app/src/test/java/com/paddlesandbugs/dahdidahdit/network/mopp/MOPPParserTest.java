@@ -20,11 +20,11 @@ package com.paddlesandbugs.dahdidahdit.network.mopp;
 
 import static com.paddlesandbugs.dahdidahdit.TestingUtils.toBytes;
 
-import org.junit.Assert;
-import org.junit.Test;
-
 import com.paddlesandbugs.dahdidahdit.MorseCode;
 import com.paddlesandbugs.dahdidahdit.TestingUtils;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 public class MOPPParserTest {
 
@@ -34,7 +34,7 @@ public class MOPPParserTest {
         byte[] res = MOPPParser.toMOPP(packet);
         final String x = TestingUtils.toHexString(res);
         System.out.println(x);
-        Assert.assertEquals("5b429864651697", x);
+        Assertions.assertEquals("5b429864651697", x);
     }
 
     @Test
@@ -43,7 +43,7 @@ public class MOPPParserTest {
         byte[] res = MOPPParser.toMOPP(packet);
         final String x = TestingUtils.toHexString(res);
         System.out.println(x);
-        Assert.assertEquals("5b425194558a18b0", x);
+        Assertions.assertEquals("5b425194558a18b0", x);
     }
 
 
@@ -53,7 +53,7 @@ public class MOPPParserTest {
         byte[] res = MOPPParser.toMOPP(packet);
         final String x = TestingUtils.toHexString(res);
         System.out.println(x);
-        Assert.assertEquals("5b4a64a60a209442511aa25458a7", x);
+        Assertions.assertEquals("5b4a64a60a209442511aa25458a7", x);
     }
 
 
@@ -63,8 +63,8 @@ public class MOPPParserTest {
         byte[] bytes = toBytes(data);
 
         Packet res = MOPPParser.fromMOPP(bytes);
-        Assert.assertEquals("qrl?", res.getCharacters().asString());
-        Assert.assertEquals(14, res.getWpm());
+        Assertions.assertEquals("qrl?", res.getCharacters().asString());
+        Assertions.assertEquals(14, res.getWpm());
     }
 
 
@@ -74,8 +74,8 @@ public class MOPPParserTest {
         byte[] bytes = toBytes(data);
 
         Packet res = MOPPParser.fromMOPP(bytes);
-        Assert.assertEquals("k", res.getCharacters().asString());
-        Assert.assertEquals(16, res.getWpm());
+        Assertions.assertEquals("k", res.getCharacters().asString());
+        Assertions.assertEquals(16, res.getWpm());
 
     }
 
@@ -86,8 +86,8 @@ public class MOPPParserTest {
         byte[] bytes = toBytes(data);
 
         Packet res = MOPPParser.fromMOPP(bytes);
-        Assert.assertEquals("de", res.getCharacters().asString());
-        Assert.assertEquals(16, res.getWpm());
+        Assertions.assertEquals("de", res.getCharacters().asString());
+        Assertions.assertEquals(16, res.getWpm());
     }
 
 
@@ -97,8 +97,8 @@ public class MOPPParserTest {
         byte[] bytes = toBytes(data);
 
         Packet res = MOPPParser.fromMOPP(bytes);
-        Assert.assertEquals("dl4mat", res.getCharacters().asString());
-        Assert.assertEquals(16, res.getWpm());
+        Assertions.assertEquals("dl4mat", res.getCharacters().asString());
+        Assertions.assertEquals(16, res.getWpm());
     }
 
 
@@ -109,8 +109,8 @@ public class MOPPParserTest {
         System.out.println(TestingUtils.toHexString(mopp));
         Packet res = MOPPParser.fromMOPP(mopp);
         System.out.println(res);
-        Assert.assertEquals("t", res.getCharacters().asString());
-        Assert.assertEquals(16, res.getWpm());
+        Assertions.assertEquals("t", res.getCharacters().asString());
+        Assertions.assertEquals(16, res.getWpm());
     }
 
 
@@ -124,8 +124,8 @@ public class MOPPParserTest {
         System.out.println(TestingUtils.toHexString(mopp));
         Packet res = MOPPParser.fromMOPP(mopp);
         System.out.println(res);
-        Assert.assertEquals("cqmtdede1bug", res.getCharacters().asString());
-        Assert.assertEquals(16, res.getWpm());
+        Assertions.assertEquals("cqmtdede1bug", res.getCharacters().asString());
+        Assertions.assertEquals(16, res.getWpm());
     }
 
 

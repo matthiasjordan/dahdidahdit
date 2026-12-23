@@ -18,13 +18,13 @@
 
 package com.paddlesandbugs.dahdidahdit.text;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.paddlesandbugs.dahdidahdit.Distribution;
 import com.paddlesandbugs.dahdidahdit.MorseCode;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import java.util.HashSet;
 import java.util.Map;
@@ -104,8 +104,8 @@ public class RandomTextGeneratorTest extends AbstractTextGeneratorTest {
             }
         }
 
-        assertEquals("min", RandomTextGenerator.MIN_WORD_LENGTH, minSeen);
-        assertEquals("max", maxWordLength, maxSeen);
+        assertEquals(RandomTextGenerator.MIN_WORD_LENGTH, minSeen, "min");
+        assertEquals(maxWordLength, maxSeen, "max");
     }
 
 
@@ -146,16 +146,21 @@ public class RandomTextGeneratorTest extends AbstractTextGeneratorTest {
         assertTrue(res.contains("ce")); // Cannot occur if pulling in a non-randomized fashion.
     }
 
+
     @Test
     public void testGenerateWeightedEmpty1() {
         TextGenerator sut = RandomTextGenerator.createWeightedRandomTextGenerator("  ");
         assertTrue(sut instanceof StaticTextGenerator);
     }
+
+
     @Test
     public void testGenerateWeightedEmpty2() {
         TextGenerator sut = RandomTextGenerator.createWeightedRandomTextGenerator("");
         assertTrue(sut instanceof StaticTextGenerator);
     }
+
+
     @Test
     public void testGenerateWeightedEmpty3() {
         TextGenerator sut = RandomTextGenerator.createWeightedRandomTextGenerator(null);

@@ -18,9 +18,11 @@
 
 package com.paddlesandbugs.dahdidahdit.base;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 public class LearningProgressTest {
 
@@ -28,7 +30,7 @@ public class LearningProgressTest {
     private LearningProgress sut;
 
 
-    @Before
+    @BeforeEach
     public void setup() {
         sut = new LearningProgress(null, null, 10, 5) {
 
@@ -48,14 +50,14 @@ public class LearningProgressTest {
 
     @Test
     public void test0() {
-        Assert.assertEquals(getMap(), sut.countMistakes());
+        assertEquals(getMap(), sut.countMistakes());
     }
 
 
     @Test
     public void test1a() {
         sut.update(LearningProgress.Mistake.HIGH);
-        Assert.assertEquals(getMap(0, 0, 1), sut.countMistakes());
+        assertEquals(getMap(0, 0, 1), sut.countMistakes());
     }
 
 
@@ -63,7 +65,7 @@ public class LearningProgressTest {
     public void test1b() {
         sut.update(LearningProgress.Mistake.HIGH);
         sut.update(LearningProgress.Mistake.HIGH);
-        Assert.assertEquals(getMap(0, 0, 2), sut.countMistakes());
+        assertEquals(getMap(0, 0, 2), sut.countMistakes());
     }
 
 
@@ -75,7 +77,7 @@ public class LearningProgressTest {
         sut.update(LearningProgress.Mistake.MEDIUM);
         sut.update(LearningProgress.Mistake.HIGH);
         sut.update(LearningProgress.Mistake.HIGH);
-        Assert.assertEquals(getMap(1, 2, 3), sut.countMistakes());
+        assertEquals(getMap(1, 2, 3), sut.countMistakes());
     }
 
 
@@ -88,7 +90,7 @@ public class LearningProgressTest {
         sut.update(LearningProgress.Mistake.HIGH);
         sut.update(LearningProgress.Mistake.HIGH);
         sut.update(LearningProgress.Mistake.HIGH);
-        Assert.assertEquals(getMap(1, 2, 4), sut.countMistakes());
+        assertEquals(getMap(1, 2, 4), sut.countMistakes());
     }
 
 
@@ -101,7 +103,7 @@ public class LearningProgressTest {
         sut.update(LearningProgress.Mistake.HIGH);
         sut.update(LearningProgress.Mistake.HIGH);
         sut.update(LearningProgress.Mistake.HIGH);
-        Assert.assertEquals(getMap(0, 2, 3), sut.countRecentMistakes());
+        assertEquals(getMap(0, 2, 3), sut.countRecentMistakes());
     }
 
 
@@ -115,8 +117,8 @@ public class LearningProgressTest {
         sut.update(LearningProgress.Mistake.HIGH);
         sut.update(LearningProgress.Mistake.HIGH);
         sut.update(LearningProgress.Mistake.HIGH);
-        Assert.assertEquals(getMap(1, 2, 4), sut.countMistakes());
-        Assert.assertEquals(getMap(0, 0, 3), sut.countRecentMistakes());
+        assertEquals(getMap(1, 2, 4), sut.countMistakes());
+        assertEquals(getMap(0, 0, 3), sut.countRecentMistakes());
     }
 
 
@@ -134,8 +136,8 @@ public class LearningProgressTest {
         sut.update(LearningProgress.Mistake.HIGH);
         sut.update(LearningProgress.Mistake.HIGH);
         sut.update(LearningProgress.Mistake.HIGH);
-        Assert.assertEquals(getMap(5, 2, 3), sut.countMistakes());
-        Assert.assertEquals(getMap(0, 0, 3), sut.countRecentMistakes());
+        assertEquals(getMap(5, 2, 3), sut.countMistakes());
+        assertEquals(getMap(0, 0, 3), sut.countRecentMistakes());
     }
 
 

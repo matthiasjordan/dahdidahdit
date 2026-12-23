@@ -1,38 +1,38 @@
 /****************************************************************************
-    Dahdidahdit - an Android Morse trainer
-    Copyright (C) 2021-2025 Matthias Jordan <matthias@paddlesandbugs.com>
+ Dahdidahdit - an Android Morse trainer
+ Copyright (C) 2021-2025 Matthias Jordan <matthias@paddlesandbugs.com>
 
-    This program is free software: you can redistribute it and/or modify
-    it under the terms of the GNU General Public License as published by
-    the Free Software Foundation, either version 3 of the License, or
-    (at your option) any later version.
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
 
-    This program is distributed in the hope that it will be useful,
-    but WITHOUT ANY WARRANTY; without even the implied warranty of
-    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-    GNU General Public License for more details.
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
 
-    You should have received a copy of the GNU General Public License
-    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ You should have received a copy of the GNU General Public License
+ along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ****************************************************************************/
 
 package com.paddlesandbugs.dahdidahdit;
 
-import org.junit.Assert;
-import org.junit.Test;
+import com.paddlesandbugs.dahdidahdit.Distribution.Compiled;
+import com.paddlesandbugs.dahdidahdit.text.TextTestUtils;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import com.paddlesandbugs.dahdidahdit.Distribution.Compiled;
-import com.paddlesandbugs.dahdidahdit.text.TextTestUtils;
 
 public class DistributionTest {
 
     private static final int RUNS = 10000000;
+
 
     private Compiled.CompiledItem<Integer> gen(int i, int min, int max) {
         return new Compiled.CompiledItem<>(i, min, max);
@@ -52,7 +52,7 @@ public class DistributionTest {
         // Ratio should be about 1:10
         double ratio = itemsDrawn.get(0) / itemsDrawn.get(1);
         System.out.println(itemsDrawn + " -> " + ratio);
-        Assert.assertEquals(ratio, 10.0d, 1.0d);
+        Assertions.assertEquals(ratio, 10.0d, 1.0d);
     }
 
 
@@ -74,17 +74,17 @@ public class DistributionTest {
         double ratio12 = itemsDrawn.get(1) / itemsDrawn.get(2);
         double ratio02 = itemsDrawn.get(0) / itemsDrawn.get(2);
 
-        Assert.assertEquals(ratio01, 10.0d, 1.0d);
-        Assert.assertEquals(ratio12, 0.2d, 1.0d);
-        Assert.assertEquals(ratio02, 2.0d, 1.0d);
+        Assertions.assertEquals(ratio01, 10.0d, 1.0d);
+        Assertions.assertEquals(ratio12, 0.2d, 1.0d);
+        Assertions.assertEquals(ratio02, 2.0d, 1.0d);
     }
 
 
-
-
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void testDistributionUniform0() {
-        runUniformTest(0);
+        Assertions.assertThrows(IllegalArgumentException.class, () -> {
+            runUniformTest(0);
+        });
     }
 
 
@@ -126,7 +126,7 @@ public class DistributionTest {
         final int hitsPerBin = RUNS / count;
         int delta = hitsPerBin * 5 / 100;
         for (int i = 0; (i < count); i++) {
-            Assert.assertEquals(hitsPerBin, res.get(i), delta);
+            Assertions.assertEquals(hitsPerBin, res.get(i), delta);
         }
     }
 
@@ -148,11 +148,11 @@ public class DistributionTest {
         Map<Integer, Double> res = TextTestUtils.runMonteCarlo(sut.compile(), RUNS);
         System.out.println(res);
 
-        double delta = RUNS/1000;
-        Assert.assertEquals(res.get(0) * 2, res.get(1), delta);
-        Assert.assertEquals(res.get(2) * 2, res.get(1), delta);
-        Assert.assertEquals(res.get(3) * 2, res.get(1), delta);
-        Assert.assertEquals(res.get(4) * 2, res.get(1), delta);
+        double delta = RUNS / 1000;
+        Assertions.assertEquals(res.get(0) * 2, res.get(1), delta);
+        Assertions.assertEquals(res.get(2) * 2, res.get(1), delta);
+        Assertions.assertEquals(res.get(3) * 2, res.get(1), delta);
+        Assertions.assertEquals(res.get(4) * 2, res.get(1), delta);
     }
 
 
@@ -168,11 +168,11 @@ public class DistributionTest {
 
         final int hitsPerBin = RUNS / 5;
         int delta = hitsPerBin * 3 / 100;
-        Assert.assertEquals(res.get(0) * 2, res.get(4), delta);
-        Assert.assertEquals(res.get(0) * 3, res.get(3), delta);
-        Assert.assertEquals(res.get(1) * 2, res.get(4), delta);
-        Assert.assertEquals(res.get(1) * 3, res.get(3), delta);
-        Assert.assertEquals(res.get(4) * 1.5f, res.get(3), delta);
+        Assertions.assertEquals(res.get(0) * 2, res.get(4), delta);
+        Assertions.assertEquals(res.get(0) * 3, res.get(3), delta);
+        Assertions.assertEquals(res.get(1) * 2, res.get(4), delta);
+        Assertions.assertEquals(res.get(1) * 3, res.get(3), delta);
+        Assertions.assertEquals(res.get(4) * 1.5f, res.get(3), delta);
     }
 
 
@@ -189,11 +189,11 @@ public class DistributionTest {
         Map<Integer, Double> res = TextTestUtils.runMonteCarlo(sut.compile(), RUNS);
         System.out.println(res);
 
-        final int delta = 6 * RUNS/1000;
-        Assert.assertEquals(res.get(0) * 2 * 6, res.get(1), delta);
-        Assert.assertEquals(res.get(2) * 1 * 6, res.get(1), delta);
-        Assert.assertEquals(res.get(3) * 2 * 6, res.get(1), delta);
-        Assert.assertEquals(res.get(4) * 2 * 6, res.get(1), delta);
+        final int delta = 6 * RUNS / 1000;
+        Assertions.assertEquals(res.get(0) * 2 * 6, res.get(1), delta);
+        Assertions.assertEquals(res.get(2) * 1 * 6, res.get(1), delta);
+        Assertions.assertEquals(res.get(3) * 2 * 6, res.get(1), delta);
+        Assertions.assertEquals(res.get(4) * 2 * 6, res.get(1), delta);
     }
 
 
@@ -212,29 +212,32 @@ public class DistributionTest {
 
         final int hitsPerBin = RUNS / 5;
         int delta = hitsPerBin * 3 / 100;
-        Assert.assertEquals(res.get(0) * 2, res.get(4), delta);
-        Assert.assertEquals(res.get(0) * 3, res.get(3), delta);
-        Assert.assertEquals(res.get(1) * 2, res.get(4), delta);
-        Assert.assertEquals(res.get(1) * 3, res.get(3), delta);
-        Assert.assertEquals(res.get(4) * 1.5f, res.get(3), delta);
+        Assertions.assertEquals(res.get(0) * 2, res.get(4), delta);
+        Assertions.assertEquals(res.get(0) * 3, res.get(3), delta);
+        Assertions.assertEquals(res.get(1) * 2, res.get(4), delta);
+        Assertions.assertEquals(res.get(1) * 3, res.get(3), delta);
+        Assertions.assertEquals(res.get(4) * 1.5f, res.get(3), delta);
     }
 
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void testChain1_1() {
         Distribution<Integer> sut1 = dist(5);
         Distribution<Integer> sut2 = dist(6);
-
-        sut2.chain(sut1);
+        Assertions.assertThrows(IllegalArgumentException.class, () -> {
+            sut2.chain(sut1);
+        });
     }
 
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void testChain1_2() {
         Distribution<Integer> sut1 = dist(5);
         Distribution<Integer> sut2 = dist(6);
 
-        sut1.chain(sut2);
+        Assertions.assertThrows(IllegalArgumentException.class, () -> {
+            sut1.chain(sut2);
+        });
     }
 
 
@@ -258,11 +261,11 @@ public class DistributionTest {
 
         final int hitsPerBin = RUNS / (5 + 2 + 3 - 2);
         int delta = hitsPerBin * 3 / 100;
-        Assert.assertEquals(hitsPerBin, res.get(0), delta);
-        Assert.assertEquals(hitsPerBin, res.get(1), delta);
-        Assert.assertEquals(hitsPerBin * 2, res.get(2), delta);
-        Assert.assertEquals(hitsPerBin * 3, res.get(3), delta);
-        Assert.assertEquals(hitsPerBin, res.get(4), delta);
+        Assertions.assertEquals(hitsPerBin, res.get(0), delta);
+        Assertions.assertEquals(hitsPerBin, res.get(1), delta);
+        Assertions.assertEquals(hitsPerBin * 2, res.get(2), delta);
+        Assertions.assertEquals(hitsPerBin * 3, res.get(3), delta);
+        Assertions.assertEquals(hitsPerBin, res.get(4), delta);
     }
 
 
@@ -286,11 +289,11 @@ public class DistributionTest {
 
         final int hitsPerBin = RUNS / (5 + (2 * 3) - 1);
         int delta = hitsPerBin * 3 / 100;
-        Assert.assertEquals(hitsPerBin, res.get(0), delta);
-        Assert.assertEquals(hitsPerBin, res.get(1), delta);
-        Assert.assertEquals(hitsPerBin * 2 * 3, res.get(2), delta);
-        Assert.assertEquals(hitsPerBin, res.get(3), delta);
-        Assert.assertEquals(hitsPerBin, res.get(4), delta);
+        Assertions.assertEquals(hitsPerBin, res.get(0), delta);
+        Assertions.assertEquals(hitsPerBin, res.get(1), delta);
+        Assertions.assertEquals(hitsPerBin * 2 * 3, res.get(2), delta);
+        Assertions.assertEquals(hitsPerBin, res.get(3), delta);
+        Assertions.assertEquals(hitsPerBin, res.get(4), delta);
     }
 
 
@@ -306,7 +309,7 @@ public class DistributionTest {
             res.add(sut.next());
         }
 
-        Assert.assertEquals(Arrays.asList(1, 2, 3, 1, 2, 3, 1, 2, 3, 1), res);
+        Assertions.assertEquals(Arrays.asList(1, 2, 3, 1, 2, 3, 1, 2, 3, 1), res);
     }
 
 
@@ -327,16 +330,16 @@ public class DistributionTest {
             res.add(sut.next());
         }
 
-        Assert.assertEquals((Integer) 1, res.get(0));
-        Assert.assertEquals((Integer) 2, res.get(1));
-        Assert.assertTrue(compiled.events().contains(res.get(2)));
-        Assert.assertEquals((Integer) 1, res.get(3));
-        Assert.assertEquals((Integer) 2, res.get(4));
-        Assert.assertTrue(compiled.events().contains(res.get(5)));
-        Assert.assertEquals((Integer) 1, res.get(6));
-        Assert.assertEquals((Integer) 2, res.get(7));
-        Assert.assertTrue(compiled.events().contains(res.get(8)));
-        Assert.assertEquals((Integer) 1, res.get(9));
+        Assertions.assertEquals((Integer) 1, res.get(0));
+        Assertions.assertEquals((Integer) 2, res.get(1));
+        Assertions.assertTrue(compiled.events().contains(res.get(2)));
+        Assertions.assertEquals((Integer) 1, res.get(3));
+        Assertions.assertEquals((Integer) 2, res.get(4));
+        Assertions.assertTrue(compiled.events().contains(res.get(5)));
+        Assertions.assertEquals((Integer) 1, res.get(6));
+        Assertions.assertEquals((Integer) 2, res.get(7));
+        Assertions.assertTrue(compiled.events().contains(res.get(8)));
+        Assertions.assertEquals((Integer) 1, res.get(9));
     }
 
 
@@ -361,16 +364,16 @@ public class DistributionTest {
             res.add(sut.next());
         }
 
-        Assert.assertEquals((Integer) 11, res.get(0));
-        Assert.assertEquals((Integer) 21, res.get(1));
-        Assert.assertEquals((Integer) 1, res.get(2));
-        Assert.assertEquals((Integer) 12, res.get(3));
-        Assert.assertEquals((Integer) 22, res.get(4));
-        Assert.assertEquals((Integer) 1, res.get(5));
-        Assert.assertEquals((Integer) 11, res.get(6));
-        Assert.assertEquals((Integer) 21, res.get(7));
-        Assert.assertEquals((Integer) 1, res.get(8));
-        Assert.assertEquals((Integer) 12, res.get(9));
+        Assertions.assertEquals((Integer) 11, res.get(0));
+        Assertions.assertEquals((Integer) 21, res.get(1));
+        Assertions.assertEquals((Integer) 1, res.get(2));
+        Assertions.assertEquals((Integer) 12, res.get(3));
+        Assertions.assertEquals((Integer) 22, res.get(4));
+        Assertions.assertEquals((Integer) 1, res.get(5));
+        Assertions.assertEquals((Integer) 11, res.get(6));
+        Assertions.assertEquals((Integer) 21, res.get(7));
+        Assertions.assertEquals((Integer) 1, res.get(8));
+        Assertions.assertEquals((Integer) 12, res.get(9));
     }
 
 }

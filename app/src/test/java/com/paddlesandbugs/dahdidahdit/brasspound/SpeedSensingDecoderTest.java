@@ -18,10 +18,10 @@
 
 package com.paddlesandbugs.dahdidahdit.brasspound;
 
-import org.junit.Test;
-import org.mockito.Mockito;
-
 import com.paddlesandbugs.dahdidahdit.sound.MorseTiming;
+
+import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
 
 public class SpeedSensingDecoderTest {
 

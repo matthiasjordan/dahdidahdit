@@ -18,17 +18,17 @@
 
 package com.paddlesandbugs.dahdidahdit.copytrainer;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import android.content.Context;
-
-import org.junit.Test;
 
 import com.paddlesandbugs.dahdidahdit.TestingUtils;
 import com.paddlesandbugs.dahdidahdit.sound.MorseGenerator;
 import com.paddlesandbugs.dahdidahdit.sound.MorseTiming;
 import com.paddlesandbugs.dahdidahdit.sound.TextMorseGenerator;
 import com.paddlesandbugs.dahdidahdit.text.StaticTextGenerator;
+
+import org.junit.jupiter.api.Test;
 
 public class CopyTrainerParamsTest {
 

@@ -25,9 +25,9 @@ import com.paddlesandbugs.dahdidahdit.MorseCode;
 import com.paddlesandbugs.dahdidahdit.R;
 import com.paddlesandbugs.dahdidahdit.TestingUtils;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
 import java.util.regex.Pattern;
@@ -42,7 +42,7 @@ public class QSOTextGeneratorTest extends AbstractTextGeneratorTest {
     private Context context;
 
 
-    @Before
+    @BeforeEach
     public void setup() {
         context = Mockito.mock(Context.class);
         Resources resources = Mockito.mock(Resources.class);
@@ -67,10 +67,10 @@ public class QSOTextGeneratorTest extends AbstractTextGeneratorTest {
             System.out.println("qso: " + actualStr);
 
             // Make sure replacements are really replaced.
-            Assert.assertFalse("%", actualStr.contains("%"));
+            Assertions.assertFalse(actualStr.contains("%"));
 
             // Make sure the QSOs don't totally not look like one.
-            Assert.assertTrue(actualStr.length() > 30);
+            Assertions.assertTrue(actualStr.length() > 30);
         }
     }
 
@@ -86,9 +86,10 @@ public class QSOTextGeneratorTest extends AbstractTextGeneratorTest {
             System.out.println("qso: " + actualStr);
 
             // Make sure DX and local have different names.
-            Assert.assertFalse(p.matcher(actualStr).matches());
+            Assertions.assertFalse(p.matcher(actualStr).matches());
         }
     }
+
 
     @Test
     public void testAllPlaceholdersReplaced() {
@@ -98,7 +99,7 @@ public class QSOTextGeneratorTest extends AbstractTextGeneratorTest {
             String actualStr = sut.createRandomQSO();
 
             // Make sure DX and local have different names.
-            Assert.assertFalse("Contains placeholder: " + actualStr, actualStr.contains("%"));
+            Assertions.assertFalse(actualStr.contains("%"), "Contains placeholder: " + actualStr);
         }
     }
 

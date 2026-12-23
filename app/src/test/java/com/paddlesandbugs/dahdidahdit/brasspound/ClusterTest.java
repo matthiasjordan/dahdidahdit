@@ -18,29 +18,31 @@
 
 package com.paddlesandbugs.dahdidahdit.brasspound;
 
-import org.junit.Assert;
-import org.junit.Test;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.paddlesandbugs.dahdidahdit.sound.MorseTiming;
+
+import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
-import com.paddlesandbugs.dahdidahdit.sound.MorseTiming;
-
 public class ClusterTest {
 
     @Test
     public void test0() {
         long[] res = Cluster.calc(Arrays.asList(2000L, 5000L));
-        Assert.assertArrayEquals(new long[]{2000L, 5000L}, res);
+        assertArrayEquals(new long[]{2000L, 5000L}, res);
     }
 
 
     @Test
     public void test1() {
         long[] res = Cluster.calc(Arrays.asList(2000L, 5000L, 2100L, 2200L, 5300L, 5050L));
-        Assert.assertArrayEquals(new long[]{2100L, 5116L}, res);
+        assertArrayEquals(new long[]{2100L, 5116L}, res);
     }
 
 
@@ -68,7 +70,7 @@ public class ClusterTest {
 
 
     private void check(long res, long expected, int e) {
-        Assert.assertTrue((res >= (expected - e)) && (res <= (expected + e)));
+        assertTrue((res >= (expected - e)) && (res <= (expected + e)));
     }
 
 

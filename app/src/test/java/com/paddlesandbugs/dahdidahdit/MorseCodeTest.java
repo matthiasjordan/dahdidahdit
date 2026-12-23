@@ -1,29 +1,29 @@
 /****************************************************************************
-    Dahdidahdit - an Android Morse trainer
-    Copyright (C) 2021-2025 Matthias Jordan <matthias@paddlesandbugs.com>
+ Dahdidahdit - an Android Morse trainer
+ Copyright (C) 2021-2025 Matthias Jordan <matthias@paddlesandbugs.com>
 
-    This program is free software: you can redistribute it and/or modify
-    it under the terms of the GNU General Public License as published by
-    the Free Software Foundation, either version 3 of the License, or
-    (at your option) any later version.
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
 
-    This program is distributed in the hope that it will be useful,
-    but WITHOUT ANY WARRANTY; without even the implied warranty of
-    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-    GNU General Public License for more details.
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
 
-    You should have received a copy of the GNU General Public License
-    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ You should have received a copy of the GNU General Public License
+ along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ****************************************************************************/
 
 package com.paddlesandbugs.dahdidahdit;
 
-import static org.junit.Assert.assertEquals;
-
-import org.junit.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import com.paddlesandbugs.dahdidahdit.copytrainer.CopyTrainer;
 import com.paddlesandbugs.dahdidahdit.copytrainer.KochSequence;
+
+import org.junit.jupiter.api.Test;
 
 public class MorseCodeTest {
 
@@ -34,8 +34,8 @@ public class MorseCodeTest {
 
     @Test
     public void testTextToMorse() {
-        assertEquals("hallo", ".... .- .-.. .-.. ---", MorseCode.textToMorse("hallo"));
-        assertEquals("cq dx", "-.-. --.-\n-.. -..-", MorseCode.textToMorse("cq dx"));
+        assertEquals(".... .- .-.. .-.. ---", MorseCode.textToMorse("hallo"));
+        assertEquals("-.-. --.-\n-.. -..-", MorseCode.textToMorse("cq dx"));
     }
 
 
@@ -60,8 +60,8 @@ public class MorseCodeTest {
         MorseCode.CharacterData c0 = trainer.getSequence().getChar(0).get(0);
         MorseCode.CharacterData c1 = trainer.getSequence().getChar(0).get(1);
 
-        assertEquals("k", MorseCode.getInstance().get("k"), c0);
-        assertEquals("m", MorseCode.getInstance().get("m"), c1);
+        assertEquals(MorseCode.getInstance().get("k"), c0);
+        assertEquals(MorseCode.getInstance().get("m"), c1);
     }
 
 

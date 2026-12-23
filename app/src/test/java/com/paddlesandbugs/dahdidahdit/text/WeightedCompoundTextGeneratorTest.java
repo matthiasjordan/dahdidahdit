@@ -28,8 +28,8 @@ import com.paddlesandbugs.dahdidahdit.MorseCode;
 import com.paddlesandbugs.dahdidahdit.R;
 import com.paddlesandbugs.dahdidahdit.TestingUtils;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import java.util.Map;
 
@@ -48,7 +48,7 @@ public class WeightedCompoundTextGeneratorTest extends AbstractTextGeneratorTest
         Map<Character, Double> map = TextTestUtils.runMonteCarlo(sut);
 
         System.out.println(map);
-        Assert.assertEquals(1.0d, map.get('a') / map.get('b'), 0.5d);
+        Assertions.assertEquals(1.0d, map.get('a') / map.get('b'), 0.5d);
     }
 
     @Test
@@ -65,7 +65,7 @@ public class WeightedCompoundTextGeneratorTest extends AbstractTextGeneratorTest
         Map<Character, Double> map = TextTestUtils.runMonteCarlo(sut);
 
         System.out.println(map);
-        Assert.assertEquals(1.0d, map.get('a') / map.get('b'), 0.5d);
+        Assertions.assertEquals(1.0d, map.get('a') / map.get('b'), 0.5d);
     }
 
     @Test
@@ -82,9 +82,9 @@ public class WeightedCompoundTextGeneratorTest extends AbstractTextGeneratorTest
         Map<Character, Double> map = TextTestUtils.runMonteCarlo(sut, 10000);
 
         System.out.println(map);
-        Assert.assertEquals(5000.0d, map.get('a'), 2.0d);
-        Assert.assertEquals(null, map.get('b'));
-        Assert.assertEquals(5000.0d, map.get(' '), 2.5d);
+        Assertions.assertEquals(5000.0d, map.get('a'), 2.0d);
+        Assertions.assertEquals(null, map.get('b'));
+        Assertions.assertEquals(5000.0d, map.get(' '), 2.5d);
     }
 
     @Test
@@ -101,7 +101,7 @@ public class WeightedCompoundTextGeneratorTest extends AbstractTextGeneratorTest
         Map<Character, Double> map = TextTestUtils.runMonteCarlo(sut);
 
         System.out.println(map);
-        Assert.assertEquals(10.0d, map.get('a') / map.get('b'), 2.0d);
+        Assertions.assertEquals(10.0d, map.get('a') / map.get('b'), 2.0d);
     }
 
 
@@ -120,7 +120,7 @@ public class WeightedCompoundTextGeneratorTest extends AbstractTextGeneratorTest
         Map<Character, Double> map = TextTestUtils.runMonteCarlo(sut);
 
         System.out.println(map);
-        Assert.assertEquals(4.0d, map.get('a') / map.get('b'), 1.2d);
+        Assertions.assertEquals(4.0d, map.get('a') / map.get('b'), 1.2d);
     }
 
     @Test
@@ -137,7 +137,7 @@ public class WeightedCompoundTextGeneratorTest extends AbstractTextGeneratorTest
         Map<Character, Double> map = TextTestUtils.runMonteCarlo(sut);
 
         System.out.println(map);
-        Assert.assertEquals(0.2, map.get('a') / map.get('b'), 0.5d);
+        Assertions.assertEquals(0.2, map.get('a') / map.get('b'), 0.5d);
     }
 
     @Test
@@ -154,7 +154,7 @@ public class WeightedCompoundTextGeneratorTest extends AbstractTextGeneratorTest
         Map<Character, Double> map = TextTestUtils.runMonteCarlo(sut);
 
         System.out.println(map);
-        Assert.assertEquals(0.10d, map.get('a') / map.get('b'), 0.1d);
+        Assertions.assertEquals(0.10d, map.get('a') / map.get('b'), 0.1d);
     }
 
     @Test
@@ -171,9 +171,9 @@ public class WeightedCompoundTextGeneratorTest extends AbstractTextGeneratorTest
         Map<Character, Double> map = TextTestUtils.runMonteCarlo(sut, 10000);
 
         System.out.println(map);
-        Assert.assertEquals(null, map.get('a'));
-        Assert.assertEquals(5000.0d, map.get('b'), 2.0d);
-        Assert.assertEquals(5000.0d, map.get(' '), 2.0d);
+        Assertions.assertEquals(null, map.get('a'));
+        Assertions.assertEquals(5000.0d, map.get('b'), 2.0d);
+        Assertions.assertEquals(5000.0d, map.get(' '), 2.0d);
     }
 
 
@@ -197,7 +197,7 @@ public class WeightedCompoundTextGeneratorTest extends AbstractTextGeneratorTest
 
         System.out.println(map);
         System.out.println("A: " + sut.getHits()[0] + " B: " + sut.getHits()[1]);
-        Assert.assertTrue(sut.getHits()[0] * 3 < sut.getHits()[1]);
+        Assertions.assertTrue(sut.getHits()[0] * 3 < sut.getHits()[1]);
     }
 
 
@@ -206,16 +206,16 @@ public class WeightedCompoundTextGeneratorTest extends AbstractTextGeneratorTest
         WeightedCompoundTextGenerator sut = new WeightedCompoundTextGenerator(0, null, null);
 
         sut.setWeight(1, 10, 1);
-        Assert.assertEquals(0.0d, sut.getWeight(), 0.0d);
+        Assertions.assertEquals(0.0d, sut.getWeight(), 0.0d);
 
         sut.setWeight(1, 10, 5);
-        Assert.assertEquals(0.44d, sut.getWeight(), 0.01d);
+        Assertions.assertEquals(0.44d, sut.getWeight(), 0.01d);
 
         sut.setWeight(1, 10, 9);
-        Assert.assertEquals(0.88d, sut.getWeight(), 0.01d);
+        Assertions.assertEquals(0.88d, sut.getWeight(), 0.01d);
 
         sut.setWeight(1, 10, 10);
-        Assert.assertEquals(1.0d, sut.getWeight(), 0.0d);
+        Assertions.assertEquals(1.0d, sut.getWeight(), 0.0d);
     }
 
 }
