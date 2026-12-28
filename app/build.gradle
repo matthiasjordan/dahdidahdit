@@ -41,7 +41,7 @@ android {
 
     defaultConfig {
         applicationId "com.paddlesandbugs.dahdidahdit"
-        compileSdk 36
+        compileSdk 37
         minSdkVersion 24
         targetSdkVersion 36
         versionCode appVersionCode
