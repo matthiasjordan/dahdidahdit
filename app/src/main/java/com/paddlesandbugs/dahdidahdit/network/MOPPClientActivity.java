@@ -1,25 +1,28 @@
 /****************************************************************************
-    Dahdidahdit - an Android Morse trainer
-    Copyright (C) 2021-2025 Matthias Jordan <matthias@paddlesandbugs.com>
+ Dahdidahdit - an Android Morse trainer
+ Copyright (C) 2021-2025 Matthias Jordan <matthias@paddlesandbugs.com>
 
-    This program is free software: you can redistribute it and/or modify
-    it under the terms of the GNU General Public License as published by
-    the Free Software Foundation, either version 3 of the License, or
-    (at your option) any later version.
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
 
-    This program is distributed in the hope that it will be useful,
-    but WITHOUT ANY WARRANTY; without even the implied warranty of
-    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-    GNU General Public License for more details.
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
 
-    You should have received a copy of the GNU General Public License
-    along with this program.  If not, see <https://www.gnu.org/licenses/>.
-****************************************************************************/
+ You should have received a copy of the GNU General Public License
+ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ ****************************************************************************/
 
 package com.paddlesandbugs.dahdidahdit.network;
 
+import android.Manifest;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.text.Spannable;
 import android.text.SpannableString;
@@ -45,6 +48,7 @@ import com.paddlesandbugs.dahdidahdit.base.MainActivity;
 import com.paddlesandbugs.dahdidahdit.brasspound.AbstractPaddleInputActivity;
 import com.paddlesandbugs.dahdidahdit.brasspound.Decoder;
 import com.paddlesandbugs.dahdidahdit.network.mopp.MOPPClient;
+import com.paddlesandbugs.dahdidahdit.network.mopp.MOPPClientI;
 import com.paddlesandbugs.dahdidahdit.network.mopp.Packet;
 import com.paddlesandbugs.dahdidahdit.sound.MorsePlayer;
 import com.paddlesandbugs.dahdidahdit.sound.MorsePlayerI;
@@ -63,6 +67,8 @@ import java.util.function.Consumer;
 
 public class MOPPClientActivity extends AbstractPaddleInputActivity {
 
+    public static final int REQUEST_CODE = 1;
+
     private static final String LOG_TAG = "MOPPClAct";
 
     private static final String EXTRA_ADDRESS = "mopp_address";
@@ -77,7 +83,7 @@ public class MOPPClientActivity extends AbstractPaddleInputActivity {
 
     private ScrollView sv;
 
-    private MOPPClient moppClient;
+    private MOPPClientI moppClient;
 
     private String addressStr;
 
@@ -86,7 +92,6 @@ public class MOPPClientActivity extends AbstractPaddleInputActivity {
     private int dxFrequency;
 
     private Mode mode = standardMode;
-
 
 
     public static void callMe(Context context, NetworkConfig config) {
@@ -195,6 +200,39 @@ public class MOPPClientActivity extends AbstractPaddleInputActivity {
         final Bundle extras = getIntent().getExtras();
         if (extras != null) {
             addressStr = extras.getString(EXTRA_ADDRESS);
+        }
+
+        if (Build.VERSION.SDK_INT >= 37) {
+            // Starting with API 37, access to LAN isn't granted automatically anymore.
+            final String accessLocalNetwork = Manifest.permission.ACCESS_LOCAL_NETWORK;
+            final boolean hasLanPermission = checkSelfPermission(accessLocalNetwork) != PackageManager.PERMISSION_GRANTED;
+            // This is just a heuristic but given that domain names should not be in TLD "255",
+            // I guess this should work in most cases.
+            final boolean addressIsBroadcast = (addressStr != null) && addressStr.endsWith(".255");
+            if (addressIsBroadcast && hasLanPermission) {
+                requestPermissions(new String[]{accessLocalNetwork}, REQUEST_CODE);
+            }
+        }
+    }
+
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults, int deviceId) {
+        if ((grantResults.length == 0) || (grantResults[0] != PackageManager.PERMISSION_GRANTED)) {
+            Toast.makeText(this, R.string.network_permission_missing, Toast.LENGTH_LONG).show();
+            printReceived("(" + getResources().getString(R.string.network_offline) + ")");
+            moppClient = new MOPPClientI() {
+                @Override
+                public void close() {
+                    // Nothing
+                }
+
+
+                @Override
+                public void send(Packet packet, boolean simulateSigning) throws IOException {
+                    // Nothing
+                }
+            } ;
         }
     }
 

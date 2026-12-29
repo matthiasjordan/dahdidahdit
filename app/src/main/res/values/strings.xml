@@ -266,6 +266,8 @@
     <string name="network_add_address_placeholder">e.g. example.com</string>
     <string name="network_add_intro">Create a new MOPP server config with these values:</string>
     <string name="network_error">Network error: %1$s</string>
+    <string name="network_permission_missing">Without access to the local network (LAN), Dahdidahdit will not send anything.</string>
+    <string name="network_offline">You are offline.</string>
     <string name="action_mopp_morsetennis_play">Play Morse tennis</string>
     <string name="action_mopp_morsetennis_stop">Stop Morse tennis</string>
     <string name="action_mopp_morsetennis_intro">Send cq mt or wait for a QSO!</string>

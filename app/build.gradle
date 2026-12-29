@@ -43,7 +43,7 @@ android {
         applicationId "com.paddlesandbugs.dahdidahdit"
         compileSdk 37
         minSdkVersion 24
-        targetSdkVersion 36
+        targetSdkVersion 37
         versionCode appVersionCode
         versionName appVersionName
 
