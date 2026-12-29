@@ -1,20 +1,20 @@
 /****************************************************************************
-    Dahdidahdit - an Android Morse trainer
-    Copyright (C) 2021-2025 Matthias Jordan <matthias@paddlesandbugs.com>
+ Dahdidahdit - an Android Morse trainer
+ Copyright (C) 2021-2025 Matthias Jordan <matthias@paddlesandbugs.com>
 
-    This program is free software: you can redistribute it and/or modify
-    it under the terms of the GNU General Public License as published by
-    the Free Software Foundation, either version 3 of the License, or
-    (at your option) any later version.
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
 
-    This program is distributed in the hope that it will be useful,
-    but WITHOUT ANY WARRANTY; without even the implied warranty of
-    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-    GNU General Public License for more details.
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
 
-    You should have received a copy of the GNU General Public License
-    along with this program.  If not, see <https://www.gnu.org/licenses/>.
-****************************************************************************/
+ You should have received a copy of the GNU General Public License
+ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ ****************************************************************************/
 
 package com.paddlesandbugs.dahdidahdit.base;
 
@@ -30,7 +30,6 @@ import androidx.preference.PreferenceManager;
 import com.paddlesandbugs.dahdidahdit.Config;
 import com.paddlesandbugs.dahdidahdit.MorseCode;
 import com.paddlesandbugs.dahdidahdit.R;
-import com.paddlesandbugs.dahdidahdit.copytrainer.CopyTrainer;
 import com.paddlesandbugs.dahdidahdit.params.Field;
 import com.paddlesandbugs.dahdidahdit.params.GeneralFadedParameters;
 import com.paddlesandbugs.dahdidahdit.params.GeneralParameters;
@@ -52,6 +51,7 @@ public abstract class AbstractLearningStrategy implements LearningStrategy {
         GeneralParameters get();
     }
 
+
     private static final String LOG_TAG = "ct.LearningStrategy";
 
     /**
@@ -72,7 +72,7 @@ public abstract class AbstractLearningStrategy implements LearningStrategy {
     /**
      * Settings key used to store the history of learning results (low, medium, high).
      */
-    private static final String LEARNING_KEY = "learning_progress";
+    static final String LEARNING_KEY = "learning_progress";
 
     /**
      * How many historic learning results to store.
@@ -116,9 +116,7 @@ public abstract class AbstractLearningStrategy implements LearningStrategy {
      * Creates a prefixed preferences key.
      *
      * @param rest what to append to the prefix
-     *
      * @return the key
-     *
      * @see #getPrefsPrefix()
      */
     protected String pKey(String rest) {
@@ -128,6 +126,11 @@ public abstract class AbstractLearningStrategy implements LearningStrategy {
 
     protected SharedPreferences getPrefs() {
         return prefs;
+    }
+
+
+    protected LearningProgress getLearningProgress() {
+        return learningProgress;
     }
 
 
@@ -339,6 +342,11 @@ public abstract class AbstractLearningStrategy implements LearningStrategy {
     }
 
 
+    protected LearningProgress.MistakeMap getMistakeMap() {
+        return learningProgress.countMistakes();
+    }
+
+
     protected abstract GeneralParameters getParameters();
 
 
@@ -377,10 +385,17 @@ public abstract class AbstractLearningStrategy implements LearningStrategy {
     protected abstract ParameterFader.Config getFaderConfig();
 
     /**
+     * Returns how many good sessions the user has to practice until they advance to the next level.
+     *
+     * @param m the map containing the number of historic mistakes per {@link LearningProgress.Mistake} type
+     * @return the number of good sessions needed
+     */
+    public abstract int getNumOfGoodSessionsUntilNextLevel();
+
+    /**
      * Determines if the user advances to the next level.
      *
      * @param m the map containing the number of historic mistakes per {@link LearningProgress.Mistake} type
-     *
      * @return true if the user gets 1-upped. Else false.
      */
     protected abstract boolean isNextLevelWarranted(LearningProgress.MistakeMap m);
@@ -389,7 +404,6 @@ public abstract class AbstractLearningStrategy implements LearningStrategy {
      * Determines if the user is demoted to the previous level.
      *
      * @param m the map containing the number of historic mistakes per {@link LearningProgress.Mistake} type
-     *
      * @return true if the user gets demoted. Else false.
      */
     protected abstract boolean isDemotionWarranted(LearningProgress.MistakeMap m);

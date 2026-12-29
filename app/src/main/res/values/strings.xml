@@ -125,6 +125,11 @@
     <string name="copytrainer_title">Copy training</string>
     <string name="copytrainer_learn_new_title">Learn new letter</string>
     <string name="copytrainer_find_the_title">Find the letter!</string>
+    <plurals name="copytrainer_num_good_sessions_needed">
+        <item quantity="one">Only 1 good session left to advance!</item>
+        <item quantity="other">Still  %1$s good sessions left to advance.</item>
+    </plurals>
+    <string name="copytrainer_morse_stats">%1$d/%2$d WPM at Koch level %3$d</string>
     <string name="selfdefined_title">Custom training</string>
     <string name="action_relearn_char">Re-learn last character</string>
     <string name="custom_text">Custom text</string>
@@ -310,5 +315,7 @@
     <string name="paddle_mode">Paddle mode</string>
     <string name="darkmode_title">Design</string>
     <string name="onscreen_paddle_type">On-screen paddle type</string>
+    <string name="trainer_show_stats_summary">Shows statistics about your progress before a session.</string>
+    <string name="trainer_show_stats">Show statistics</string>
 
 </resources>

@@ -1,20 +1,20 @@
 /****************************************************************************
-    Dahdidahdit - an Android Morse trainer
-    Copyright (C) 2021-2025 Matthias Jordan <matthias@paddlesandbugs.com>
+ Dahdidahdit - an Android Morse trainer
+ Copyright (C) 2021-2025 Matthias Jordan <matthias@paddlesandbugs.com>
 
-    This program is free software: you can redistribute it and/or modify
-    it under the terms of the GNU General Public License as published by
-    the Free Software Foundation, either version 3 of the License, or
-    (at your option) any later version.
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
 
-    This program is distributed in the hope that it will be useful,
-    but WITHOUT ANY WARRANTY; without even the implied warranty of
-    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-    GNU General Public License for more details.
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
 
-    You should have received a copy of the GNU General Public License
-    along with this program.  If not, see <https://www.gnu.org/licenses/>.
-****************************************************************************/
+ You should have received a copy of the GNU General Public License
+ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ ****************************************************************************/
 
 package com.paddlesandbugs.dahdidahdit.base;
 
@@ -24,22 +24,21 @@ import android.util.Log;
 
 import androidx.preference.PreferenceManager;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
 import com.paddlesandbugs.dahdidahdit.Config;
 import com.paddlesandbugs.dahdidahdit.Distribution;
 import com.paddlesandbugs.dahdidahdit.MorseCode;
 import com.paddlesandbugs.dahdidahdit.copytrainer.CopyTrainer;
 import com.paddlesandbugs.dahdidahdit.copytrainer.CopyTrainerParamsFaded;
-import com.paddlesandbugs.dahdidahdit.copytrainer.LearningSequence;
 import com.paddlesandbugs.dahdidahdit.copytrainer.TextGeneratorFactory;
 import com.paddlesandbugs.dahdidahdit.params.Field;
 import com.paddlesandbugs.dahdidahdit.params.GeneralFadedParameters;
 import com.paddlesandbugs.dahdidahdit.params.ParameterFader;
 import com.paddlesandbugs.dahdidahdit.text.TextGenerator;
 import com.paddlesandbugs.dahdidahdit.text.VvvKaArDecorator;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 /**
  * Default {@link LearningStrategy}.
@@ -51,6 +50,16 @@ import com.paddlesandbugs.dahdidahdit.text.VvvKaArDecorator;
 public abstract class DefaultLearningStrategy extends AbstractLearningStrategy implements LearningStrategy, GradingStrategy {
 
     private static final String LOG_TAG = "ct.DefaultLStrat";
+
+    /**
+     * The number of good sessions needed to advance to the next level.
+     */
+    private static final int NUM_GOOD_SESSIONS_NEEDED = 3;
+
+    /**
+     * The number of bad sessions allowed before advancing to the next level.
+     */
+    private static final int NUM_BAD_SESSIONS_ALLOWED = 0;
 
 
     /**
@@ -90,10 +99,36 @@ public abstract class DefaultLearningStrategy extends AbstractLearningStrategy i
 
 
     @Override
+    public int getNumOfGoodSessionsUntilNextLevel() {
+        // This is a heuristic. A good implementation would simulate the actual LearningStrategy
+        // but that would require a huge refactoring to get the implementation separated from
+        // the Activity dependencies.
+        final int safetyCutOff = 10;
+        final LearningProgress.Mistake low = LearningProgress.Mistake.LOW;
+
+        LearningProgress lp = getLearningProgress().copy(new InMemorySingleValueStore());
+        final LearningEase le = learningEase.copy(new InMemorySingleValueStore());
+
+        int needed = 0;
+        while ((needed < safetyCutOff) && !isNextLevelWarranted(lp.countMistakes(), le)) {
+            needed += 1;
+            lp.update(LearningProgress.Mistake.LOW);
+            le.reduce();
+        }
+        return needed;
+    }
+
+
+    @Override
     protected boolean isNextLevelWarranted(LearningProgress.MistakeMap m) {
-        final boolean manyLowMistakeSessions = m.get(LearningProgress.Mistake.LOW) >= 3;
-        final boolean noHighMistakesSessions = m.get(LearningProgress.Mistake.HIGH) == 0;
-        final boolean noTempEase = learningEase.isEmpty();
+        return isNextLevelWarranted(m, learningEase);
+    }
+
+
+    private static boolean isNextLevelWarranted(LearningProgress.MistakeMap m, LearningEase learningEase1) {
+        final boolean manyLowMistakeSessions = m.get(LearningProgress.Mistake.LOW) >= NUM_GOOD_SESSIONS_NEEDED;
+        final boolean noHighMistakesSessions = m.get(LearningProgress.Mistake.HIGH) <= NUM_BAD_SESSIONS_ALLOWED;
+        final boolean noTempEase = learningEase1.isEmpty();
         return noTempEase && manyLowMistakeSessions && noHighMistakesSessions;
     }
 
@@ -287,5 +322,6 @@ public abstract class DefaultLearningStrategy extends AbstractLearningStrategy i
             return dist;
         }
     }
+
 
 }

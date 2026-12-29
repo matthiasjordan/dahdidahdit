@@ -38,5 +38,11 @@
         android:summary="@string/show_steno_summary"
         android:title="@string/show_steno" />
 
+    <CheckBoxPreference
+        android:defaultValue="false"
+        android:key="copytrainer_show_stats"
+        android:summary="@string/trainer_show_stats_summary"
+        android:title="@string/trainer_show_stats" />
+
 
 </PreferenceScreen>

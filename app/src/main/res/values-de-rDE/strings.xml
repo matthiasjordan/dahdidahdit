@@ -97,6 +97,12 @@
     <string name="copytrainer_title">Lesetraining</string>
     <string name="copytrainer_learn_new_title">Neues Zeichen lernen</string>
     <string name="copytrainer_find_the_title">Finde das Zeichen!</string>
+    <plurals name="copytrainer_num_good_sessions_needed">
+        <item quantity="one">Nur noch 1 gute Session bis zum nächsten Level!</item>
+        <item quantity="other">Noch %1$s gute Sessions bis zum nächsten Level.)</item>
+    </plurals>
+    <string name="copytrainer_morse_stats">%1$d/%2$d WPM bei Koch-Level %3$d</string>
+
     <string name="selfdefined_title">Selbstdefiniert</string>
     <string name="action_relearn_char">Letztes Zeichen erneut lernen</string>
     <string name="custom_text">Eigener Text</string>
@@ -282,5 +288,7 @@
     <string name="custom_letters_title">Eigene Zeichen</string>
     <string name="custom_letters_subtitle">Gib eigene Zeichen ein, entweder als einzelne Zeichen, wie  \'á\', oder Prosigns umschlossen von &lt;&gt; wie z.B. &lt;foo&gt;.</string>
     <string name="custom_letters_summary">Erstelle eigene Morse-Zeichen</string>
+    <string name="trainer_show_stats_summary">Zeigt Werte zum Lernfortschritt vor der Session an.</string>
+    <string name="trainer_show_stats">Statistiken anzeigen</string>
 
 </resources>

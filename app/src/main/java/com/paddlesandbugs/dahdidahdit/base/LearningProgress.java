@@ -1,20 +1,20 @@
 /****************************************************************************
-    Dahdidahdit - an Android Morse trainer
-    Copyright (C) 2021-2025 Matthias Jordan <matthias@paddlesandbugs.com>
+ Dahdidahdit - an Android Morse trainer
+ Copyright (C) 2021-2025 Matthias Jordan <matthias@paddlesandbugs.com>
 
-    This program is free software: you can redistribute it and/or modify
-    it under the terms of the GNU General Public License as published by
-    the Free Software Foundation, either version 3 of the License, or
-    (at your option) any later version.
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
 
-    This program is distributed in the hope that it will be useful,
-    but WITHOUT ANY WARRANTY; without even the implied warranty of
-    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-    GNU General Public License for more details.
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
 
-    You should have received a copy of the GNU General Public License
-    along with this program.  If not, see <https://www.gnu.org/licenses/>.
-****************************************************************************/
+ You should have received a copy of the GNU General Public License
+ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ ****************************************************************************/
 
 package com.paddlesandbugs.dahdidahdit.base;
 
@@ -123,29 +123,39 @@ public class LearningProgress {
     }
 
 
-    private final SharedPreferences prefs;
-    private final String key;
+    private final SingleValueStore store;
     private final int savedSteps;
     private final int recentSteps;
 
 
     public LearningProgress(SharedPreferences prefs, String key, int maxSavedSteps, int recentSteps) {
-        this.prefs = prefs;
-        this.key = key;
+        this(new PreferencesSingleValueStore(prefs, key), maxSavedSteps, recentSteps);
+    }
+
+
+    public LearningProgress(SingleValueStore store, int maxSavedSteps, int recentSteps) {
+        this.store = store;
         this.savedSteps = maxSavedSteps;
         this.recentSteps = recentSteps;
     }
 
 
+    public LearningProgress copy(SingleValueStore aStore) {
+        final LearningProgress copy = new LearningProgress(aStore, savedSteps, recentSteps);
+        aStore.putString(this.store.getString());
+        return copy;
+    }
+
+
     protected String readHistory() {
-        final String history = prefs.getString(key, "");
+        final String history = store.getString();
         Log.i("Progress", history);
         return history;
     }
 
 
     protected void writeHistory(String history) {
-        prefs.edit().putString(key, history).apply();
+        store.putString(history);
     }
 
 
@@ -153,7 +163,6 @@ public class LearningProgress {
      * Updates the preferences setting that stores the history mistakes.
      *
      * @param mistake the most recent {@link Mistake} type
-     *
      * @return the updated mistakes string
      */
     public MistakeMap update(Mistake mistake) {
@@ -166,7 +175,6 @@ public class LearningProgress {
      * Updates the learning progress history and returns the full history, beginning with the oldest item.
      *
      * @param mistake the most recent kind of mistakes
-     *
      * @return the full history
      */
     public String updateLearningProgress(Mistake mistake) {
@@ -226,7 +234,6 @@ public class LearningProgress {
      * Assembles a statistic about the history mistakes.
      *
      * @param recent process only the last characters up to a marker
-     *
      * @return the map with the statistics
      */
     public MistakeMap countMistakes(boolean recent) {
