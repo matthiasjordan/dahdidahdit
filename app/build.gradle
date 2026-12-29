@@ -37,15 +37,15 @@ tasks.configureEach { task ->
 }
 
 android {
-    ndkVersion '27.1.12297006'
+    ndkVersion = '27.1.12297006'
 
     defaultConfig {
-        applicationId "com.paddlesandbugs.dahdidahdit"
-        compileSdk 37
+        applicationId = "com.paddlesandbugs.dahdidahdit"
+        compileSdk = 37
         minSdkVersion 24
         targetSdkVersion 37
-        versionCode appVersionCode
-        versionName appVersionName
+        versionCode parent.appVersionCode
+        versionName parent.appVersionName
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -53,17 +53,17 @@ android {
     buildTypes {
 
         configureEach {
-            resValue "string", "app_version_name", appVersionName
+            resValue "string", "app_version_name", parent.appVersionName
         }
 
         release {
             minifyEnabled true // Try @Keep on classes and methods that get pruned but shouldn't
-            vcsInfo.include false // Omit commit info in APK to make build less prone to changes
+            vcsInfo.include = false // Omit commit info in APK to make build less prone to changes
             resValue "string", "app_name", "Dahdidahdit"
         }
 
         debug {
-            pseudoLocalesEnabled true
+            pseudoLocalesEnabled = true
             applicationIdSuffix ".test"
             resValue "string", "app_name", "TESTDahdidahdit"
         }
@@ -71,7 +71,7 @@ android {
 
     externalNativeBuild {
         cmake {
-            version '3.30.5'
+            version = '3.30.5'
             path 'src/main/cpp/CMakeLists.txt'
         }
     }
@@ -88,12 +88,12 @@ android {
     }
 
     buildFeatures {
-        viewBinding true
+        viewBinding = true
         buildConfig = true
         resValues = true
     }
 
-    namespace 'com.paddlesandbugs.dahdidahdit'
+    namespace = 'com.paddlesandbugs.dahdidahdit'
 
 }
 
@@ -120,7 +120,7 @@ dependencies {
 license {
     header = file('LICENSE.txt')
     include "**/*.java"
-    skipExistingHeaders false
+    skipExistingHeaders = false
     ext.year = 2025
 
     mapping {
