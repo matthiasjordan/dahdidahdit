@@ -20,9 +20,11 @@ tasks.configureEach { task ->
 
     // Copy resources so we can use them in unit tests before running the unit tests.
     if (task.name == 'testDebugUnitTest') {
+        println "Configure testDebugUnitTest"
         task.dependsOn('copyResDirectoryToClassesMainDebug')
     }
     if (task.name == 'testReleaseUnitTest') {
+        println "Configure testReleaseUnitTest"
         task.dependsOn('copyResDirectoryToClassesMainRelease')
     }
 
@@ -202,34 +204,33 @@ tasks.register('printVersionName') {
 // Copy resources to intermediates so they can be accessed during unit testing.
 tasks.register('copyResDirectoryToClassesMainDebug') {
     doLast {
-        def targetDir = "${project.layout.buildDirectory.get()}/intermediates/javac/debugUnitTest/compileDebugUnitTestJavaWithJavac/classes/"
-        println("Copying resources to ${targetDir}")
-        copy {
-            from "${projectDir}/src/main/res"
-            into targetDir
-        }
-        copy {
-            from "${projectDir}/src/test/res"
-            into targetDir
-        }
+        copyTestResources "debugUnitTest/compileDebugUnitTestJavaWithJavac"
     }
 }
+
 tasks.register('copyResDirectoryToClassesMainRelease') {
     doLast {
-        def targetDir = "${project.layout.buildDirectory.get()}/intermediates/javac/releaseUnitTest/compileReleaseUnitTestJavaWithJavac/classes/"
-        println("Copying resources to ${targetDir}")
-        copy {
-            from "${projectDir}/src/main/res"
-            into targetDir
-        }
-        copy {
-            from "${projectDir}/src/test/res"
-            into targetDir
-        }
+        copyTestResources "releaseUnitTest/compileReleaseUnitTestJavaWithJavac"
     }
 }
 
 
 preBuild {
     dependsOn tasks.named("license")
+}
+
+
+def copyTestResources(target) {
+    print "Copying test resources"
+
+    def targetDir = "${project.layout.buildDirectory.get()}/intermediates/javac/${target}/classes/"
+    println("Copying resources to ${targetDir}")
+    copy {
+        from "${projectDir}/src/main/res"
+        into targetDir
+    }
+    copy {
+        from "${projectDir}/src/test/res"
+        into targetDir
+    }
 }
